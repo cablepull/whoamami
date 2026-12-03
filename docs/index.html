@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <span class="status"><b>Release 0.1.0.</b> <a href="app/">Open the app</a></span>
+  <span class="status"><b>Release 0.1.0.</b> <a href="examples/cdn.html">Open the app</a></span>
 
   <h2>What it is</h2>
   <p>Whoamami shows who can reach what, how, and who says so. It reads one dataset of identities,
@@ -66,15 +66,17 @@
 
   <h2>Examples</h2>
   <ul class="cards shots">
-    <li><a href="app/#example=dashi-labs&view=reach&select=user:bram"><img src="img/shot-dashi-labs.png" alt="Dashi Labs: reach from one developer" loading="lazy" width="1200" height="720">Dashi Labs: cloud-native SaaS<small>A developer administers the pipeline. The pipeline stores a token. The token is a role that can assume break-glass. Shown: reach.</small></a></li>
-    <li><a href="app/#example=miso-mutual&view=realms"><img src="img/shot-miso-mutual.png" alt="Miso Mutual: realms and federation" loading="lazy" width="1200" height="720">Miso Mutual: hybrid enterprise<small>A help desk that can reset an administrator, a certificate template anyone can use, and a tenant that trusts the domain. Shown: realms.</small></a></li>
-    <li><a href="app/#example=umami-assist&view=strata"><img src="img/shot-umami-assist.png" alt="Umami Assist: strata" loading="lazy" width="1200" height="720">Umami Assist: AI agent platform<small>What a web page can make the agent do, through the agent's own identity, a vault and a shell tool. Shown: strata.</small></a></li>
-    <li><a href="app/#example=tamago-water&view=matrix"><img src="img/shot-tamago-water.png" alt="Tamago Water: matrix" loading="lazy" width="1200" height="720">Tamago Water: treatment plant<small>A shared vendor login, a workstation that programs every controller, and one engineer who changes safety logic and signs it off. Shown: matrix.</small></a></li>
+    <li><a href="examples/cdn.html#example=dashi-labs&view=reach&select=user:bram"><img src="img/shot-dashi-labs.png" alt="Dashi Labs: reach from one developer" loading="lazy" width="1200" height="720">Dashi Labs: cloud-native SaaS<small>A developer administers the pipeline. The pipeline stores a token. The token is a role that can assume break-glass. Shown: reach.</small></a></li>
+    <li><a href="examples/cdn.html#example=miso-mutual&view=realms"><img src="img/shot-miso-mutual.png" alt="Miso Mutual: realms and federation" loading="lazy" width="1200" height="720">Miso Mutual: hybrid enterprise<small>A help desk that can reset an administrator, a certificate template anyone can use, and a tenant that trusts the domain. Shown: realms.</small></a></li>
+    <li><a href="examples/cdn.html#example=umami-assist&view=strata"><img src="img/shot-umami-assist.png" alt="Umami Assist: strata" loading="lazy" width="1200" height="720">Umami Assist: AI agent platform<small>What a web page can make the agent do, through the agent's own identity, a vault and a shell tool. Shown: strata.</small></a></li>
+    <li><a href="examples/cdn.html#example=tamago-water&view=matrix"><img src="img/shot-tamago-water.png" alt="Tamago Water: matrix" loading="lazy" width="1200" height="720">Tamago Water: treatment plant<small>A shared vendor login, a workstation that programs every controller, and one engineer who changes safety logic and signs it off. Shown: matrix.</small></a></li>
   </ul>
   <p class="note">All four environments are contrived. Any similarity to real companies is coincidental.
   Similarities to how real access drifts and how real intrusions move are intended.
-  The same app runs <a href="examples/modular.html">from this site with permission schemes loaded on demand</a>,
-  <a href="examples/cdn.html">from the CDN</a>, and as
+  Each example loads the library, its permission schemes and its data from the CDN, pinned to the commit that is the release;
+  add <code>?v=0.1.0</code> to see a particular release. The same app also runs
+  <a href="examples/modular.html">from this site with schemes loaded on demand</a>, as a
+  <a href="app/">single page with everything inside</a>, and as
   <a href="https://github.com/cablepull/whoamami/blob/main/dist/whoamami.html">one file opened from disk</a>.</p>
 
   <h2>Documentation</h2>

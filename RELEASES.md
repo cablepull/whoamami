@@ -8,6 +8,7 @@ commit.
 https://cdn.jsdelivr.net/gh/cablepull/whoamami@<commit>/dist/whoamami.js
 ```
 
+To see any release running, open `https://cablepull.github.io/whoamami/examples/cdn.html?v=<version>`.
 The machine-readable list is [`docs/releases.json`](docs/releases.json). Decisions behind the
 features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 [`docs/RELEASING.md`](docs/RELEASING.md).

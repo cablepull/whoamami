@@ -41,7 +41,7 @@ Things to know:
 3. Bump the version in `package.json`, `wasm/Cargo.toml`, `build.mjs`, `src/shell.js`, `src/engine.js` and `wasm/src/lib.rs`.
 4. `node build.mjs`, then `node test/conformance.mjs --update` and `node test/conformance.mjs`. Both engines must agree.
 5. Commit and push. **That commit is the release.** Note its full hash.
-6. In a second commit, record it: add the version to the top of `docs/releases.json` with the full hash, add it to the table and the notes in `RELEASES.md`, and replace the pinned hash in `README.md`, `llms.txt`, this file and the two skills. Run `node build.mjs` so `docs/examples/cdn.html` and `docs/llms.txt` follow, then commit and push.
+6. In a second commit, record it: add the version to the top of `docs/releases.json` with the full hash, add it to the table and the notes in `RELEASES.md`, and replace the pinned hash in `README.md`, `llms.txt`, this file and the two skills. Run `node build.mjs` so `docs/llms.txt` follows, then commit and push. `docs/examples/cdn.html` reads `releases.json` when it opens, so it follows by itself.
 7. Check `https://cdn.jsdelivr.net/gh/cablepull/whoamami@<commit>/dist/whoamami.js` loads, and open `docs/examples/cdn.html` on the site.
 
 The record always trails the release by one commit, because a commit cannot contain its own hash.
@@ -55,4 +55,4 @@ GitHub Pages serves `docs/` on `main`. `docs/.nojekyll` makes Pages serve files 
 | `index.html` | The project page |
 | `app/` | The single-file app, with every scheme and the examples inside |
 | `examples/modular.html` | The library as Pages serves it, with schemes loaded on demand from `schemes/` |
-| `examples/cdn.html` | The library from the CDN, pinned to the newest release in `releases.json` |
+| `examples/cdn.html` | The examples from the CDN: library, schemes and data from the newest release in `releases.json`. `?v=<version>` shows that release. The project page's examples link here. |

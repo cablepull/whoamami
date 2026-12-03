@@ -10,7 +10,7 @@ identities, groups, roles, credentials, authorities, resources and the edges bet
 separates what was **granted** from what that access can be **turned into**. It is a front end
 only: it collects, stores and queries nothing.
 
-**Live examples: https://cablepull.github.io/whoamami/**
+**Live examples: https://cablepull.github.io/whoamami/** (served from the CDN, pinned to the release commit)
 
 **Status:** release 0.1.0. See [RELEASES.md](RELEASES.md).
 
