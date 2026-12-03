@@ -18,11 +18,11 @@ only: it collects, stores and queries nothing.
 
 - Open [dist/whoamami.html](dist/whoamami.html) from disk. One file, no server, no network.
 - Or on GitHub Pages: https://cablepull.github.io/whoamami/app/
-- Or from the CDN:
+- Or from the CDN, pinned to the commit that is the release (see [docs/RELEASING.md](docs/RELEASING.md)):
 
 ```html
 <div id="app" style="height:100vh"></div>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@v0.1.0/dist/whoamami.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js"></script>
 <script>
   Whoamami.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: myDataset }] });
 </script>

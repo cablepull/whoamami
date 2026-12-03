@@ -1,0 +1,18 @@
+[
+  {
+    "version": "0.1.0",
+    "commit": "ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "Granted and attainable reach, findings by principle, federation and provisioning, provenance, 22 permission schemes as modules, 2D and 3D.",
+    "library": "dist/whoamami.js",
+    "single_file": "dist/whoamami.html",
+    "schemes": "dist/schemes/",
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
+  }
+]

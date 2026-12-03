@@ -9,7 +9,8 @@ Whoamami is a browser library that answers "who can reach what, how, and who say
 it one JSON dataset. It gives back findings, routes and provenance, and draws them. It collects
 nothing.
 
-- Library: `https://cdn.jsdelivr.net/gh/cablepull/whoamami@v0.1.0/dist/whoamami.js`
+- Library: `https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js`
+- A release is a commit. Pin the full commit hash from `RELEASES.md` or `docs/releases.json`; never a branch.
 - Contract: `docs/INPUT-CONTRACT.md` · Vocabulary: `docs/ONTOLOGY.md`, `docs/ontology.json` · Schemes: `docs/SCHEMES.md`
 - Repository: `https://github.com/cablepull/whoamami`
 
@@ -56,7 +57,7 @@ console.log(E.who(ds, 'db:crown', 'write', 'attainable', ['mfa']).principals);
 <!DOCTYPE html><meta charset="utf-8">
 <style>html,body{margin:0;height:100%}#app{height:100vh}</style>
 <div id="app"></div>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@v0.1.0/dist/whoamami.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js"></script>
 <script>
   var dataset = { /* contract */ };
   Whoamami.start(document.getElementById('app'), {

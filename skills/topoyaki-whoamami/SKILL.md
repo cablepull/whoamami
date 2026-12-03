@@ -62,8 +62,8 @@ selection.
 <!DOCTYPE html><meta charset="utf-8">
 <style>html,body{margin:0;height:100%}.half{height:50vh}</style>
 <div id="map" class="half"></div><div id="access" class="half"></div>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/topoyaki@v0.1.0/dist/topoyaki.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@v0.1.0/dist/whoamami.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/topoyaki@<topoyaki release commit>/dist/topoyaki.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js"></script>
 <script>
   var feeds = [ /* written once */ ];
   var mapData = { topoyaki: '1', meta: { id: 'env', asOf: '2026-12-01T12:00:00Z' }, feeds: feeds /* … */ };
@@ -77,7 +77,7 @@ selection.
 </script>
 ```
 
-Selecting a node in Whoamami selects the same thing on the map. Each library keeps its own state;
+Pin each library to a full commit hash, never a branch. Whoamami lists its release commits in `RELEASES.md`. Topoyaki's `v0.1.0` tag was not on the CDN when this was checked on 2026-12-03, so take a commit hash from its repository. Selecting a node in Whoamami selects the same thing on the map. Each library keeps its own state;
 nothing is shared but the ids.
 
 ## Questions the pair answers, and how

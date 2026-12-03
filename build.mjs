@@ -5,6 +5,9 @@ import { createRequire } from 'node:module';
 import { schemes } from './build-catalog.mjs';
 const require = createRequire(import.meta.url);
 const VERSION = '0.1.0';
+// The newest release, as docs/releases.json records it. A release is a commit: the CDN serves any commit, and tags cannot be assumed to exist.
+const RELEASES = JSON.parse(readFileSync(new URL('docs/releases.json', import.meta.url), 'utf8'));
+const PINNED = RELEASES[0].commit;
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const out = (p, t) => { mkdirSync(new URL(p.replace(/[^/]+$/, ''), import.meta.url), { recursive: true }); writeFileSync(new URL(p, import.meta.url), t); if (!/schemes\//.test(p)) console.log(p, (Buffer.byteLength(t) / 1024).toFixed(0) + ' kB'); };
 const NOTE = 'Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/whoamami';
@@ -94,7 +97,8 @@ out('docs/whoamami.js', bundle);
 for (const d of examples) out('docs/examples/data/' + d.meta.id + '.json', JSON.stringify(d) + '\n');
 out('docs/examples/modular.html', page('<script src="../whoamami.js"></script>', fetched('data/')));
 // 3. the same from the CDN, pinned to the release
-out('docs/examples/cdn.html', page(`<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@v${VERSION}/dist/whoamami.js"></script>`, fetched('data/')));
+out('docs/examples/cdn.html', page(`<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@${PINNED}/dist/whoamami.js"></script>`, fetched('data/')));
+out('docs/llms.txt', read('llms.txt'));
 // 4. the vocabulary and the icons, for people and models
 const E = require('./src/engine.js'), Shell = require('./src/shell.js'), T = require('./src/text.js');
 out('docs/ontology.json', JSON.stringify({ whoamami: VERSION, engine: E.version, contract: '1', vocabulary: E.vocabulary, hazards: T.HAZARD, principles: T.PRINCIPLE, findingNames: T.KIND, schemes: index }, null, 1) + '\n');

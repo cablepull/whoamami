@@ -1,10 +1,28 @@
 # Releases
 
-Every feature, by release, keyed to the commit that shipped it.
+Every feature Whoamami has released, by version, each version keyed to the commit that is that
+release. A commit hash is the release: tags cannot be assumed to exist, and the CDN serves any
+commit.
 
-## 0.1.0 (2026-12-03)
+```
+https://cdn.jsdelivr.net/gh/cablepull/whoamami@<commit>/dist/whoamami.js
+```
 
-Tag `v0.1.0`. The first build.
+The machine-readable list is [`docs/releases.json`](docs/releases.json). Decisions behind the
+features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
+[`docs/RELEASING.md`](docs/RELEASING.md).
+
+| Version | Date | Commit | Licence | In one line |
+|---|---|---|---|---|
+| [0.1](#01-who-can-reach-what) | 2026-12-03 | [`ea73101`](https://github.com/cablepull/whoamami/commit/ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797) (0.1.0) | PolyForm Noncommercial 1.0.0 | Granted and attainable reach, findings by principle, federation and provisioning, provenance, 22 permission schemes as modules, 2D and 3D |
+
+Use the newest commit of a version unless you need to reproduce an older page exactly.
+
+---
+
+## 0.1: who can reach what
+
+**0.1.0** (2026-12-03), commit `ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797`. The first build.
 
 **Contract and engine**
 - Input contract `whoamami: "1"`, with a JSON schema and a validator that reports every problem with its path.
@@ -28,7 +46,7 @@ Tag `v0.1.0`. The first build.
 - Details for any node or edge: every claim, its source, its age, its status; resolved actions, native permissions and hazards; federation and provisioning.
 - Exports: evidence for a finding as JSON (`whoamami-provenance/1`), findings as CSV (`whoamami-findings/1`), attributed text.
 - Open or drop a dataset file. Deep links: `#example=…&view=…&select=…&mode=2d&engine=javascript&finding=…`. Pivot links to other tools by `ref`.
-- Runs as one file opened from disk, from GitHub Pages with schemes loaded on demand, and from a CDN. Automatic fallback to the JavaScript engine. Light and dark. Works at phone width.
+- Runs as one file opened from disk, from GitHub Pages with schemes loaded on demand, and from the CDN pinned to the release commit. Automatic fallback to the JavaScript engine. Light and dark. Works at phone width.
 
 **For language models**
 - Two skills: using the library, and using it with Topoyaki. `llms.txt`, a one-page API guide, the ontology as JSON.
