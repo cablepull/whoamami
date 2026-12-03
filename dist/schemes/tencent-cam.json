@@ -1,0 +1,221 @@
+{
+ "id": "tencent-cam",
+ "name": "Tencent Cloud Access Management",
+ "vendor": "Tencent Cloud",
+ "models": [
+  "RBAC",
+  "ABAC"
+ ],
+ "grammar": "service:Action",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Global preset policies",
+   "url": "https://intl.cloud.tencent.com/document/product/598/82047"
+  },
+  {
+   "title": "Preset policies",
+   "url": "https://intl.cloud.tencent.com/document/product/598/50254"
+  }
+ ],
+ "verified": "Preset policy names and the service:Action form taken from Tencent Cloud documentation on 2026-12-02. Only the names shown there are listed; the verb rules follow that form and are not scored against a full action list.",
+ "rules": [
+  {
+   "match": "\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "\\*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "cam:\\*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sts:\\*",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "sts:Assume*",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "cam:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "cam:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "cam:Describe*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "cam:*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "*:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Describe*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Query*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Search*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Check*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Delete*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Remove*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Terminate*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Detach*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Run*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Start*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Stop*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Reboot*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Invoke*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Execute*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*",
+   "actions": [
+    "write"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "AdministratorAccess",
+   "permissions": [
+    "*"
+   ],
+   "hazards": [
+    "managePermissions"
+   ]
+  },
+  {
+   "name": "ReadOnlyAccess",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "name": "QcloudCamFullAccess",
+   "permissions": [
+    "cam:*"
+   ]
+  },
+  {
+   "name": "QCloudFinanceFullAccess",
+   "actions": [
+    "read",
+    "write"
+   ],
+   "note": "Financial management."
+  }
+ ]
+}

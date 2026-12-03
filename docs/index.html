@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whoamami</title>
+<meta name="description" content="Access and identity graphs for security data.">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+  :root { --bg: #14110f; --panel: #1d1916; --ink: #f1e9df; --dim: #a89c8e; --line: #342d27; --hot: #e8743b; --ok: #6fae8a; }
+  @media (prefers-color-scheme: light) { :root { --bg: #faf6f0; --panel: #ffffff; --ink: #231d18; --dim: #6b6157; --line: #e4dbcf; --hot: #c4551f; --ok: #2f7a55; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { border-radius: 22px; flex: none; }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--hot); }
+  .tag { color: var(--dim); margin: 10px 0 0; font-size: 1.05rem; }
+  .status { display: inline-block; margin-top: 22px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); font-size: 0.85rem; }
+  .status b { color: var(--ok); font-weight: 600; } .status a { margin-left: 6px; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin: 44px 0 12px; font-weight: 600; }
+  ol, ul { margin: 0; padding-left: 1.3em; } li { margin: 6px 0; } li b { font-weight: 600; }
+  .cards { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .cards a { display: block; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; }
+  .cards a:hover, .cards a:focus-visible { border-color: var(--hot); outline: none; }
+  .cards small { display: block; color: var(--dim); margin-top: 2px; }
+  a { color: var(--hot); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--line); }
+  .note { color: var(--dim); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon-192.png" width="96" height="96" alt="">
+    <div>
+      <h1><span>whoa</span>mami</h1>
+      <p class="tag">Access and identity graphs for security data.</p>
+    </div>
+  </header>
+
+  <span class="status"><b>Release 0.1.0.</b> <a href="app/">Open the app</a></span>
+
+  <h2>What it is</h2>
+  <p>Whoamami shows who can reach what, how, and who says so. It reads one dataset of identities,
+  groups, roles, credentials, authorities and resources, and separates what was granted from what
+  that access can be turned into. It is a front end only: it collects, stores and queries nothing.</p>
+
+  <h2>Intents</h2>
+  <ol>
+    <li><b>Answer who can reach what,</b> from data handed to the page.</li>
+    <li><b>Separate granted from attainable.</b> The difference is what nobody decided to allow.</li>
+    <li><b>Cover the breadth of access control:</b> roles, attributes, policies, lists, ownership, labels, relationships, capabilities, just-in-time.</li>
+    <li><b>Speak each system's own permission names,</b> through schemes that load as modules and can be extended.</li>
+    <li><b>Show how identities federate and how they are provisioned.</b></li>
+    <li><b>Keep full provenance.</b> Every finding exports the claims behind every step.</li>
+    <li><b>Presume no source perfect.</b> Where feeds disagree, it shows.</li>
+    <li><b>Serve language models and people</b> from the same data.</li>
+    <li><b>Use 2D and 3D for what each is good at.</b></li>
+    <li><b>Run anywhere a browser does:</b> this site, a CDN, or one page opened from a file.</li>
+  </ol>
+
+  <h2>Examples</h2>
+  <ul class="cards shots">
+    <li><a href="app/#example=dashi-labs&view=reach&select=user:bram"><img src="img/shot-dashi-labs.png" alt="Dashi Labs: reach from one developer" loading="lazy" width="1200" height="720">Dashi Labs: cloud-native SaaS<small>A developer administers the pipeline. The pipeline stores a token. The token is a role that can assume break-glass. Shown: reach.</small></a></li>
+    <li><a href="app/#example=miso-mutual&view=realms"><img src="img/shot-miso-mutual.png" alt="Miso Mutual: realms and federation" loading="lazy" width="1200" height="720">Miso Mutual: hybrid enterprise<small>A help desk that can reset an administrator, a certificate template anyone can use, and a tenant that trusts the domain. Shown: realms.</small></a></li>
+    <li><a href="app/#example=umami-assist&view=strata"><img src="img/shot-umami-assist.png" alt="Umami Assist: strata" loading="lazy" width="1200" height="720">Umami Assist: AI agent platform<small>What a web page can make the agent do, through the agent's own identity, a vault and a shell tool. Shown: strata.</small></a></li>
+    <li><a href="app/#example=tamago-water&view=matrix"><img src="img/shot-tamago-water.png" alt="Tamago Water: matrix" loading="lazy" width="1200" height="720">Tamago Water: treatment plant<small>A shared vendor login, a workstation that programs every controller, and one engineer who changes safety logic and signs it off. Shown: matrix.</small></a></li>
+  </ul>
+  <p class="note">All four environments are contrived. Any similarity to real companies is coincidental.
+  Similarities to how real access drifts and how real intrusions move are intended.
+  The same app runs <a href="examples/modular.html">from this site with permission schemes loaded on demand</a>,
+  <a href="examples/cdn.html">from the CDN</a>, and as
+  <a href="https://github.com/cablepull/whoamami/blob/main/dist/whoamami.html">one file opened from disk</a>.</p>
+
+  <h2>Documentation</h2>
+  <ul class="cards">
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/skills/whoamami/SKILL.md">Skill for language models<small>Build, check and read access graphs with the library.</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/skills/topoyaki-whoamami/SKILL.md">Skill: with Topoyaki<small>One feed list, shared ids, and links between the two.</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/docs/INPUT-CONTRACT.md">Input contract<small>The dataset format. Schema: dataset.schema.json</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/docs/ONTOLOGY.md">Ontology<small>Every concept, rule and vocabulary. Also as ontology.json.</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/docs/SCHEMES.md">Permission schemes<small>Twenty-two systems, and what each was checked against.</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/docs/INTERACTIONS.md">Interactions<small>How it works, in UML.</small></a></li>
+    <li><a href="https://github.com/cablepull/whoamami/blob/main/RELEASES.md">Releases<small>Every feature, by release.</small></a></li>
+  </ul>
+
+  <footer>
+    Copyright &copy; 2026 Mehmet Yilmaz.
+    <a href="https://github.com/cablepull/whoamami/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>.
+    Source: <a href="https://github.com/cablepull/whoamami">github.com/cablepull/whoamami</a>.
+    Permission and role names belong to their vendors; see the repository's third-party notices.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,258 @@
+{
+ "id": "windows-privileges",
+ "name": "Windows privileges",
+ "vendor": "Microsoft",
+ "models": [
+  "capability"
+ ],
+ "grammar": "SeNamePrivilege",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Privilege constants",
+   "url": "https://learn.microsoft.com/windows/win32/secauthz/privilege-constants"
+  }
+ ],
+ "verified": "All 36 privilege names taken from the privilege constants reference. Which are marked as hazards is Whoamami's own grouping.",
+ "rules": [
+  {
+   "match": "SeAssignPrimaryTokenPrivilege",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "SeAuditPrivilege",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "SeBackupPrivilege",
+   "actions": [
+    "read"
+   ],
+   "hazard": "bypassAccessControl"
+  },
+  {
+   "match": "SeChangeNotifyPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeCreateGlobalPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeCreatePagefilePrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeCreatePermanentPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeCreateSymbolicLinkPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeCreateTokenPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "SeDebugPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "SeDelegateSessionUserImpersonatePrivilege",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "SeEnableDelegationPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "SeImpersonatePrivilege",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "SeIncreaseBasePriorityPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeIncreaseQuotaPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeIncreaseWorkingSetPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeLoadDriverPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "SeLockMemoryPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeMachineAccountPrivilege",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "SeManageVolumePrivilege",
+   "actions": [
+    "write"
+   ],
+   "hazard": "bypassAccessControl"
+  },
+  {
+   "match": "SeProfileSingleProcessPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeRelabelPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "SeRemoteShutdownPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeRestorePrivilege",
+   "actions": [
+    "write"
+   ],
+   "hazard": "bypassAccessControl"
+  },
+  {
+   "match": "SeSecurityPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "SeShutdownPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeSyncAgentPrivilege",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "SeSystemEnvironmentPrivilege",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "SeSystemProfilePrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeSystemtimePrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeTakeOwnershipPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "takeOwnership"
+  },
+  {
+   "match": "SeTcbPrivilege",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "broadCapability"
+  },
+  {
+   "match": "SeTimeZonePrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeTrustedCredManAccessPrivilege",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "SeUndockPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "SeUnsolicitedInputPrivilege",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "Se*Privilege",
+   "actions": [
+    "execute"
+   ]
+  }
+ ],
+ "sets": []
+}

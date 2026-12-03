@@ -1,0 +1,81 @@
+{
+ "id": "vault",
+ "name": "HashiCorp Vault policy capabilities",
+ "vendor": "HashiCorp",
+ "models": [
+  "ACL"
+ ],
+ "grammar": "capability",
+ "caseInsensitive": false,
+ "reference": [
+  {
+   "title": "Policies",
+   "url": "https://developer.hashicorp.com/vault/docs/concepts/policies"
+  }
+ ],
+ "verified": "The ten capabilities taken from the documentation source.",
+ "rules": [
+  {
+   "match": "read",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "list",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "subscribe",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "create",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "update",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "patch",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "recover",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "delete",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "sudo",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "broadCapability"
+  },
+  {
+   "match": "deny",
+   "actions": [],
+   "note": "Express a deny as a grant with effect deny."
+  }
+ ],
+ "sets": []
+}

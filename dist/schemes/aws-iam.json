@@ -1,0 +1,1091 @@
+{
+ "id": "aws-iam",
+ "name": "AWS Identity and Access Management",
+ "vendor": "Amazon Web Services",
+ "models": [
+  "RBAC",
+  "ABAC",
+  "ACL"
+ ],
+ "grammar": "service:Action",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Service Authorization Reference",
+   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/"
+  }
+ ],
+ "verified": "Every literal action below was checked to exist in the published action list, and the verb rules were scored against AWS's own access level for each action; see ontology/VERIFICATION.md.",
+ "rules": [
+  {
+   "match": "\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "\\*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "iam:\\*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sts:\\*",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "organizations:\\*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "iam:CreateSAMLProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:UpdateSAMLProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:DeleteSAMLProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:CreateOpenIDConnectProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:UpdateOpenIDConnectProviderThumbprint",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:AddClientIDToOpenIDConnectProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam:DeleteOpenIDConnectProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "sso:AssociateDirectory",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "sso:UpdateSSOConfiguration",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "rolesanywhere:CreateTrustAnchor",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "rolesanywhere:CreateProfile",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "cognito-identity:SetIdentityPoolRoles",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "cognito-idp:CreateIdentityProvider",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "sso:CreateAccountAssignment",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:DeleteAccountAssignment",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:AttachManagedPolicyToPermissionSet",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:PutInlinePolicyToPermissionSet",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:CreatePermissionSet",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:ProvisionPermissionSet",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso:AttachCustomerManagedPolicyReferenceToPermissionSet",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso-directory:CreateUser",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sso-directory:AddMemberToGroup",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "identitystore:CreateGroupMembership",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "identitystore:CreateUser",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organizations:AttachPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organizations:CreatePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organizations:RegisterDelegatedAdministrator",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "eks:CreateAccessEntry",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "eks:AssociateAccessPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "eks:AccessKubernetesApi",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "sts:TagSession",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "sts:SetSourceIdentity",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "sts:GetSessionToken",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "sts:AssumeRoot",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "cloudtrail:StopLogging",
+   "actions": [
+    "delete"
+   ],
+   "hazard": "disableLogging"
+  },
+  {
+   "match": "cloudtrail:DeleteTrail",
+   "actions": [
+    "delete"
+   ],
+   "hazard": "disableLogging"
+  },
+  {
+   "match": "guardduty:DeleteDetector",
+   "actions": [
+    "delete"
+   ],
+   "hazard": "disableLogging"
+  },
+  {
+   "match": "iam:PassRole",
+   "actions": [
+    "use"
+   ],
+   "hazard": "passRole"
+  },
+  {
+   "match": "sts:AssumeRole",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "sts:AssumeRoleWithSAML",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "sts:AssumeRoleWithWebIdentity",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "sts:GetFederationToken",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "iam:CreateAccessKey",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam:CreateLoginProfile",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam:UpdateLoginProfile",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam:CreateServiceSpecificCredential",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam:UploadSSHPublicKey",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam:AttachUserPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:AttachRolePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:AttachGroupPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:PutUserPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:PutRolePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:PutGroupPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:CreatePolicyVersion",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:SetDefaultPolicyVersion",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:UpdateAssumeRolePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:AddUserToGroup",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:DeleteUserPermissionsBoundary",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:DeleteRolePermissionsBoundary",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:PutUserPermissionsBoundary",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:PutRolePermissionsBoundary",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "iam:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "iam:Generate*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "iam:Simulate*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "iam:*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "secretsmanager:GetSecretValue",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "secretsmanager:BatchGetSecretValue",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "ssm:GetParameter",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "ssm:GetParameters",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "ssm:GetParametersByPath",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "kms:Decrypt",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "ssm:SendCommand",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "ssm:StartSession",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "lambda:InvokeFunction",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "ecs:ExecuteCommand",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "ec2-instance-connect:SendSSHPublicKey",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "lambda:UpdateFunctionCode",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "lambda:CreateFunction",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "lambda:UpdateFunctionConfiguration",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "ec2:RunInstances",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "cloudformation:CreateStack",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "cloudformation:UpdateStack",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "glue:UpdateDevEndpoint",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "glue:CreateDevEndpoint",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "codebuild:StartBuild",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "ecs:RunTask",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "ecs:RegisterTaskDefinition",
+   "actions": [
+    "write"
+   ],
+   "hazard": "runCodeAsRole"
+  },
+  {
+   "match": "s3:PutBucketPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "s3:PutBucketAcl",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "s3:PutObjectAcl",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "kms:PutKeyPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "kms:CreateGrant",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "lambda:AddPermission",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "sns:AddPermission",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "sqs:AddPermission",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "secretsmanager:PutResourcePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "ecr:SetRepositoryPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:Put*Policy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:Delete*Policy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:Set*Policy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:PutResourcePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:DeleteResourcePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:*Permission",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:*Permissions",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  },
+  {
+   "match": "*:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Describe*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Search*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:BatchGet*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:View*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Lookup*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Query*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Scan*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Select*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Check*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Preview*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Download*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Read*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Export*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Validate*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Test*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Verify*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Estimate*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Detect*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Head*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Is*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Simulate*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Retrieve*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Delete*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Remove*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Terminate*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Purge*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Deregister*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:BatchDelete*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Disassociate*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Detach*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Revoke*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Cancel*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Invoke*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Run*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Start*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Execute*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Send*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Exec*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Stop*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Reboot*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Publish*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*",
+   "actions": [
+    "write"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "AdministratorAccess",
+   "permissions": [
+    "*"
+   ],
+   "note": "AWS managed policy."
+  },
+  {
+   "name": "PowerUserAccess",
+   "actions": [
+    "read",
+    "write",
+    "execute",
+    "delete"
+   ],
+   "note": "AWS managed policy: everything except IAM, Organizations and account management."
+  },
+  {
+   "name": "ReadOnlyAccess",
+   "actions": [
+    "read"
+   ],
+   "note": "AWS managed policy."
+  },
+  {
+   "name": "IAMFullAccess",
+   "permissions": [
+    "iam:*"
+   ],
+   "note": "AWS managed policy."
+  },
+  {
+   "name": "SecurityAudit",
+   "actions": [
+    "read"
+   ],
+   "note": "AWS managed policy."
+  }
+ ]
+}

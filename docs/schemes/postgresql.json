@@ -1,0 +1,169 @@
+{
+ "id": "postgresql",
+ "name": "PostgreSQL privileges",
+ "vendor": "PostgreSQL",
+ "models": [
+  "DAC",
+  "RBAC"
+ ],
+ "grammar": "privilege keyword",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Privileges",
+   "url": "https://www.postgresql.org/docs/current/ddl-priv.html"
+  },
+  {
+   "title": "Role attributes",
+   "url": "https://www.postgresql.org/docs/current/role-attributes.html"
+  }
+ ],
+ "verified": "The 15 privilege keywords taken from the documentation source. Role attributes (SUPERUSER and the rest) are from stable knowledge of the product, not re-checked for this release.",
+ "rules": [
+  {
+   "match": "SELECT",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "INSERT",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "UPDATE",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "REFERENCES",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "TRIGGER",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "CREATE",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "TEMPORARY",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "SET",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "MAINTAIN",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "DELETE",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "TRUNCATE",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "EXECUTE",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "CONNECT",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "USAGE",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "ALTER SYSTEM",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "broadCapability"
+  },
+  {
+   "match": "ALL",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "ALL PRIVILEGES",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "SUPERUSER",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "bypassAccessControl"
+  },
+  {
+   "match": "CREATEROLE",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "BYPASSRLS",
+   "actions": [
+    "read"
+   ],
+   "hazard": "bypassAccessControl"
+  },
+  {
+   "match": "REPLICATION",
+   "actions": [
+    "read"
+   ],
+   "hazard": "replicateSecrets"
+  },
+  {
+   "match": "CREATEDB",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "WITH GRANT OPTION",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "grantAccess"
+  }
+ ],
+ "sets": []
+}

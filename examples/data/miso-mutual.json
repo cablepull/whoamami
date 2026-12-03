@@ -1,0 +1,2000 @@
+{
+ "whoamami": "1",
+ "meta": {
+  "id": "miso-mutual",
+  "title": "Miso Mutual: hybrid enterprise",
+  "description": "A directory domain, a cloud tenant, service accounts in the administrators group, and a help desk that can reset anyone.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real access drifts and how real intrusions move are intended.",
+  "dormantDays": 90,
+  "credentialMaxAgeDays": 90,
+  "reviewDays": 180,
+  "pivots": [
+   {
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=miso-mutual&select={ref}"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "dir",
+   "name": "Directory",
+   "class": "identityAndAccess",
+   "mechanism": "ldap-export",
+   "refreshSeconds": 86400,
+   "collector": "directory-export",
+   "version": "3.1"
+  },
+  {
+   "id": "tenant",
+   "name": "Cloud tenant",
+   "class": "controlPlane",
+   "mechanism": "graph-api",
+   "refreshSeconds": 3600
+  },
+  {
+   "id": "pam",
+   "name": "Privileged access vault",
+   "class": "identityAndAccess",
+   "mechanism": "vault-api",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "siem",
+   "name": "Sign-in and audit logs",
+   "class": "eventStore",
+   "mechanism": "log-pipeline",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "pathfinder",
+   "name": "Directory path analyzer",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "dir"
+   ],
+   "refreshSeconds": 604800
+  },
+  {
+   "id": "hr",
+   "name": "People system",
+   "class": "declaredRecord",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "cmdb",
+   "name": "Configuration database",
+   "class": "declaredRecord",
+   "refreshSeconds": 604800
+  }
+ ],
+ "realms": [
+  {
+   "id": "people",
+   "name": "corp directory domain",
+   "kind": "directory"
+  },
+  {
+   "id": "tier0",
+   "name": "Tier 0",
+   "kind": "tier",
+   "parent": "people"
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud tenant",
+   "kind": "tenant"
+  },
+  {
+   "id": "sub",
+   "name": "Production subscription",
+   "kind": "subscription",
+   "parent": "cloud"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "user:hana",
+   "kind": "human",
+   "name": "Hana P.",
+   "realm": "people",
+   "ref": "user:hana"
+  },
+  {
+   "id": "user:ines",
+   "kind": "human",
+   "name": "Ines M.",
+   "realm": "people",
+   "ref": "user:ines"
+  },
+  {
+   "id": "user:jude",
+   "kind": "human",
+   "name": "Jude A.",
+   "realm": "people",
+   "ref": "user:jude"
+  },
+  {
+   "id": "user:kofi",
+   "kind": "human",
+   "name": "Kofi B.",
+   "realm": "people",
+   "ref": "user:kofi"
+  },
+  {
+   "id": "user:adm-lena",
+   "kind": "human",
+   "name": "Lena S. (admin)",
+   "realm": "tier0",
+   "ref": "user:adm-lena"
+  },
+  {
+   "id": "user:adm-omar",
+   "kind": "human",
+   "name": "Omar T. (admin)",
+   "realm": "tier0",
+   "ref": "user:adm-omar"
+  },
+  {
+   "id": "grp:da",
+   "kind": "group",
+   "name": "Domain administrators",
+   "realm": "tier0",
+   "ref": "grp:da"
+  },
+  {
+   "id": "grp:helpdesk",
+   "kind": "group",
+   "name": "Help desk",
+   "realm": "people"
+  },
+  {
+   "id": "grp:finance",
+   "kind": "group",
+   "name": "Finance",
+   "realm": "people"
+  },
+  {
+   "id": "grp:server-ops",
+   "kind": "group",
+   "name": "Server operators",
+   "realm": "people"
+  },
+  {
+   "id": "svc:sql",
+   "kind": "service",
+   "name": "svc-claims-sql",
+   "realm": "people",
+   "ref": "svc:sql"
+  },
+  {
+   "id": "svc:backup",
+   "kind": "service",
+   "name": "svc-backup",
+   "realm": "people",
+   "ref": "svc:backup"
+  },
+  {
+   "id": "svc:sync",
+   "kind": "service",
+   "name": "Directory sync account",
+   "realm": "people"
+  },
+  {
+   "id": "svc:localadmin",
+   "kind": "service",
+   "name": "Built-in local administrator",
+   "realm": "people"
+  },
+  {
+   "id": "cred:sql-password",
+   "kind": "credential",
+   "name": "svc-claims-sql password",
+   "realm": "people",
+   "form": "password"
+  },
+  {
+   "id": "cred:local-admin",
+   "kind": "credential",
+   "name": "Shared local administrator password",
+   "realm": "people",
+   "form": "password"
+  },
+  {
+   "id": "ca:corp",
+   "kind": "authority",
+   "name": "Corporate certificate authority",
+   "realm": "tier0",
+   "type": "certificate authority"
+  },
+  {
+   "id": "role:global-admin",
+   "kind": "role",
+   "name": "Global Administrator",
+   "realm": "cloud"
+  },
+  {
+   "id": "role:kv-reader",
+   "kind": "role",
+   "name": "Finance vault readers",
+   "realm": "sub"
+  },
+  {
+   "id": "dom:corp",
+   "kind": "resource",
+   "name": "corp domain",
+   "realm": "tier0",
+   "type": "domain",
+   "crown": true
+  },
+  {
+   "id": "srv:dc1",
+   "kind": "resource",
+   "name": "Domain controller dc1",
+   "realm": "tier0",
+   "type": "server",
+   "crown": true,
+   "ref": "srv:dc1"
+  },
+  {
+   "id": "srv:claims-sql",
+   "kind": "resource",
+   "name": "Claims database server",
+   "realm": "people",
+   "type": "server",
+   "ref": "srv:claims-sql"
+  },
+  {
+   "id": "share:finance",
+   "kind": "resource",
+   "name": "Finance file share",
+   "realm": "people",
+   "type": "file share"
+  },
+  {
+   "id": "app:payments",
+   "kind": "resource",
+   "name": "Payments application",
+   "realm": "people",
+   "type": "application",
+   "crown": true
+  },
+  {
+   "id": "tenant:miso",
+   "kind": "resource",
+   "name": "Cloud tenant root",
+   "realm": "cloud",
+   "type": "tenant",
+   "crown": true
+  },
+  {
+   "id": "kv:finance",
+   "kind": "resource",
+   "name": "Finance key vault",
+   "realm": "sub",
+   "type": "key vault",
+   "crown": true
+  },
+  {
+   "id": "adfs:corp",
+   "kind": "authority",
+   "name": "Federation service",
+   "realm": "tier0",
+   "type": "federation service"
+  },
+  {
+   "id": "user:cloud-emergency",
+   "kind": "human",
+   "name": "Emergency access account",
+   "realm": "cloud"
+  },
+  {
+   "id": "grp:cloud-admins",
+   "kind": "group",
+   "name": "Cloud administrators",
+   "realm": "cloud"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c:dom-dc1",
+   "kind": "contains",
+   "from": "dom:corp",
+   "to": "srv:dc1"
+  },
+  {
+   "id": "c:dom-sql",
+   "kind": "contains",
+   "from": "dom:corp",
+   "to": "srv:claims-sql"
+  },
+  {
+   "id": "c:dom-share",
+   "kind": "contains",
+   "from": "dom:corp",
+   "to": "share:finance"
+  },
+  {
+   "id": "c:tenant-kv",
+   "kind": "contains",
+   "from": "tenant:miso",
+   "to": "kv:finance"
+  },
+  {
+   "id": "m:sql-da",
+   "kind": "memberOf",
+   "from": "svc:sql",
+   "to": "grp:da",
+   "ref": "r:sql-da"
+  },
+  {
+   "id": "m:lena-da",
+   "kind": "memberOf",
+   "from": "user:adm-lena",
+   "to": "grp:da"
+  },
+  {
+   "id": "m:omar-da",
+   "kind": "memberOf",
+   "from": "user:adm-omar",
+   "to": "grp:da"
+  },
+  {
+   "id": "m:backup-da",
+   "kind": "memberOf",
+   "from": "svc:backup",
+   "to": "grp:da"
+  },
+  {
+   "id": "m:hana-helpdesk",
+   "kind": "memberOf",
+   "from": "user:hana",
+   "to": "grp:helpdesk"
+  },
+  {
+   "id": "m:ines-ops",
+   "kind": "memberOf",
+   "from": "user:ines",
+   "to": "grp:server-ops"
+  },
+  {
+   "id": "m:jude-finance",
+   "kind": "memberOf",
+   "from": "user:jude",
+   "to": "grp:finance"
+  },
+  {
+   "id": "m:kofi-finance",
+   "kind": "memberOf",
+   "from": "user:kofi",
+   "to": "grp:finance"
+  },
+  {
+   "id": "g:da-domain",
+   "kind": "grants",
+   "from": "grp:da",
+   "to": "dom:corp",
+   "scheme": "active-directory",
+   "permissions": [
+    "GenericAll"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "g:helpdesk-reset",
+   "kind": "grants",
+   "from": "grp:helpdesk",
+   "to": "user:adm-lena",
+   "scheme": "active-directory",
+   "permissions": [
+    "User-Force-Change-Password"
+   ],
+   "basis": "delegation on the wrong organizational unit"
+  },
+  {
+   "id": "g:sync-replicate",
+   "kind": "grants",
+   "from": "svc:sync",
+   "to": "dom:corp",
+   "scheme": "active-directory",
+   "permissions": [
+    "DS-Replication-Get-Changes",
+    "DS-Replication-Get-Changes-All"
+   ]
+  },
+  {
+   "id": "g:everyone-enroll",
+   "kind": "grants",
+   "from": "people",
+   "to": "ca:corp",
+   "scheme": "active-directory",
+   "permissions": [
+    "Enroll-With-Supplied-Subject"
+   ],
+   "basis": "certificate template"
+  },
+  {
+   "id": "i:ca-lena",
+   "kind": "issuesFor",
+   "from": "ca:corp",
+   "to": "user:adm-lena"
+  },
+  {
+   "id": "i:ca-omar",
+   "kind": "issuesFor",
+   "from": "ca:corp",
+   "to": "user:adm-omar"
+  },
+  {
+   "id": "g:ops-sql",
+   "kind": "grants",
+   "from": "grp:server-ops",
+   "to": "srv:claims-sql",
+   "scheme": "windows-file",
+   "permissions": [
+    "FullControl"
+   ],
+   "basis": "local administrators"
+  },
+  {
+   "id": "s:sql-password",
+   "kind": "stores",
+   "from": "srv:claims-sql",
+   "to": "cred:sql-password",
+   "basis": "service configuration"
+  },
+  {
+   "id": "t:sqlpw-sql",
+   "kind": "authenticatesAs",
+   "from": "cred:sql-password",
+   "to": "svc:sql"
+  },
+  {
+   "id": "r:sql-runs",
+   "kind": "runsAs",
+   "from": "srv:claims-sql",
+   "to": "svc:sql",
+   "ref": "r:sqlsvc"
+  },
+  {
+   "id": "h:hana-local",
+   "kind": "holds",
+   "from": "user:hana",
+   "to": "cred:local-admin"
+  },
+  {
+   "id": "h:ines-local",
+   "kind": "holds",
+   "from": "user:ines",
+   "to": "cred:local-admin"
+  },
+  {
+   "id": "t:local-admin",
+   "kind": "authenticatesAs",
+   "from": "cred:local-admin",
+   "to": "svc:localadmin"
+  },
+  {
+   "id": "g:localadmin-share",
+   "kind": "grants",
+   "from": "svc:localadmin",
+   "to": "share:finance",
+   "scheme": "windows-file",
+   "permissions": [
+    "Modify"
+   ]
+  },
+  {
+   "id": "g:backup-share",
+   "kind": "grants",
+   "from": "svc:backup",
+   "to": "share:finance",
+   "scheme": "windows-file",
+   "permissions": [
+    "Read",
+    "Write"
+   ]
+  },
+  {
+   "id": "g:backup-priv",
+   "kind": "grants",
+   "from": "svc:backup",
+   "to": "srv:claims-sql",
+   "scheme": "windows-privileges",
+   "permissions": [
+    "SeBackupPrivilege",
+    "SeRestorePrivilege"
+   ]
+  },
+  {
+   "id": "g:finance-create",
+   "kind": "grants",
+   "from": "grp:finance",
+   "to": "app:payments",
+   "scheme": "payments-app",
+   "permissions": [
+    "PaymentCreator"
+   ]
+  },
+  {
+   "id": "g:kofi-approve",
+   "kind": "grants",
+   "from": "user:kofi",
+   "to": "app:payments",
+   "scheme": "payments-app",
+   "permissions": [
+    "PaymentApprover"
+   ]
+  },
+  {
+   "id": "a:omar-ga",
+   "kind": "assumes",
+   "from": "user:adm-omar",
+   "to": "role:global-admin",
+   "assignment": "eligible",
+   "conditions": [
+    {
+     "kind": "mfa",
+     "value": "authenticator"
+    },
+    {
+     "kind": "approval",
+     "value": "second administrator"
+    }
+   ]
+  },
+  {
+   "id": "a:sync-ga",
+   "kind": "assumes",
+   "from": "svc:sync",
+   "to": "role:global-admin",
+   "basis": "left over from tenant setup"
+  },
+  {
+   "id": "g:ga-tenant",
+   "kind": "grants",
+   "from": "role:global-admin",
+   "to": "tenant:miso",
+   "scheme": "entra-roles",
+   "sets": [
+    "Global Administrator"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "a:finance-kv",
+   "kind": "assumes",
+   "from": "grp:finance",
+   "to": "role:kv-reader",
+   "conditions": [
+    {
+     "kind": "attribute",
+     "key": "department",
+     "op": "equals",
+     "value": "finance"
+    },
+    {
+     "kind": "network",
+     "value": "office ranges"
+    }
+   ]
+  },
+  {
+   "id": "g:kv-read",
+   "kind": "grants",
+   "from": "role:kv-reader",
+   "to": "kv:finance",
+   "scheme": "azure-rbac",
+   "permissions": [
+    "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+    "Microsoft.KeyVault/vaults/read"
+   ]
+  },
+  {
+   "id": "c:dom-adfs",
+   "kind": "contains",
+   "from": "dom:corp",
+   "to": "adfs:corp"
+  },
+  {
+   "id": "f:adfs-cloud",
+   "kind": "federates",
+   "from": "adfs:corp",
+   "to": "cloud",
+   "protocol": "ws-federation",
+   "basis": "the tenant domain is federated"
+  },
+  {
+   "id": "p:sync-cloud",
+   "kind": "provisions",
+   "from": "svc:sync",
+   "to": "cloud",
+   "protocol": "directory-sync"
+  },
+  {
+   "id": "a:emergency-ga",
+   "kind": "assumes",
+   "from": "user:cloud-emergency",
+   "to": "role:global-admin",
+   "assignment": "breakGlass"
+  },
+  {
+   "id": "a:cloudadmins-ga",
+   "kind": "assumes",
+   "from": "grp:cloud-admins",
+   "to": "role:global-admin",
+   "assignment": "eligible"
+  },
+  {
+   "id": "o:lena-sql",
+   "kind": "owns",
+   "from": "user:adm-lena",
+   "to": "svc:sql"
+  },
+  {
+   "id": "o:omar-sync",
+   "kind": "owns",
+   "from": "user:adm-omar",
+   "to": "svc:sync"
+  },
+  {
+   "id": "o:lena-localadmin",
+   "kind": "owns",
+   "from": "user:adm-lena",
+   "to": "svc:localadmin"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "user:hana",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:hana",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:hana",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:hana",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:ines",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:ines",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:ines",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:ines",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:jude",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:jude",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:jude",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:jude",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:kofi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:kofi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:kofi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:kofi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-lena",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:adm-lena",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-omar",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:adm-omar",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-omar",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://user:adm-omar",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "grp:da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://grp:da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "grp:helpdesk",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://grp:helpdesk",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "grp:finance",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://grp:finance",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "grp:server-ops",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://grp:server-ops",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://svc:sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://svc:sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:backup",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://svc:backup",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:sync",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://svc:sync",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:sync",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://svc:sync",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "svc:localadmin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://svc:localadmin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:sql-password",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://cred:sql-password",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:local-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://cred:local-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ca:corp",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://ca:corp",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "role:global-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://role:global-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:kv-reader",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://role:kv-reader",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "dom:corp",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://dom:corp",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "srv:dc1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://srv:dc1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "srv:dc1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://srv:dc1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "srv:claims-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://srv:claims-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "srv:claims-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://srv:claims-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "share:finance",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://share:finance",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "app:payments",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://app:payments",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tenant:miso",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://tenant:miso",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "kv:finance",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://kv:finance",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:dom-dc1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://c:dom-dc1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "c:dom-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://c:dom-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "c:dom-share",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://c:dom-share",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "c:tenant-kv",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://c:tenant-kv",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "m:sql-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:sql-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:sql-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pathfinder",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pathfinder://m:sql-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:lena-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:lena-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:omar-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:omar-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:backup-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:backup-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:backup-da",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pathfinder",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pathfinder://m:backup-da",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:hana-helpdesk",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:hana-helpdesk",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:ines-ops",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:ines-ops",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:jude-finance",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:jude-finance",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:kofi-finance",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://m:kofi-finance",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:da-domain",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:da-domain",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:helpdesk-reset",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:helpdesk-reset",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:helpdesk-reset",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pathfinder",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pathfinder://g:helpdesk-reset",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:sync-replicate",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:sync-replicate",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:everyone-enroll",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:everyone-enroll",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:everyone-enroll",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pathfinder",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pathfinder://g:everyone-enroll",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "i:ca-lena",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://i:ca-lena",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "i:ca-omar",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://i:ca-omar",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:ops-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:ops-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "s:sql-password",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pathfinder",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pathfinder://s:sql-password",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "t:sqlpw-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://t:sqlpw-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "r:sql-runs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://r:sql-runs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "r:sql-runs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://r:sql-runs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:hana-local",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://h:hana-local",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:ines-local",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://h:ines-local",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "t:local-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://t:local-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:localadmin-share",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:localadmin-share",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:backup-share",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:backup-share",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:backup-priv",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://g:backup-priv",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:finance-create",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://g:finance-create",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:kofi-approve",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://g:kofi-approve",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "a:omar-ga",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://a:omar-ga",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:sync-ga",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://a:sync-ga",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:ga-tenant",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://g:ga-tenant",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:finance-kv",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://a:finance-kv",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:kv-read",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://g:kv-read",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "adfs:corp",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://adfs:corp",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "adfs:corp",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://adfs:corp",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:dom-adfs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://c:dom-adfs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "f:adfs-cloud",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://f:adfs-cloud",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "p:sync-cloud",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://p:sync-cloud",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:cloud-emergency",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://user:cloud-emergency",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "grp:cloud-admins",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://grp:cloud-admins",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:emergency-ga",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://a:emergency-ga",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:cloudadmins-ga",
+   "attribute": "exists",
+   "value": true,
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://a:cloudadmins-ga",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:cloud-emergency",
+   "attribute": "federation",
+   "value": "local",
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://user:cloud-emergency",
+    "locator": "field:federation",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:cloud-emergency",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "tenant",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "tenant://user:cloud-emergency",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:cloud-emergency",
+   "attribute": "lastAuth",
+   "value": "2026-05-15T12:00:00Z",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://user:cloud-emergency",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "o:lena-sql",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://o:lena-sql",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:omar-sync",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://o:omar-sync",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:lena-localadmin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://o:lena-localadmin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:hana",
+   "attribute": "mfa",
+   "value": "none",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:hana",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:ines",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:ines",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:jude",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:jude",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:kofi",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:kofi",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-lena",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:adm-lena",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-omar",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://user:adm-omar",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:sql-password",
+   "attribute": "rotatedAt",
+   "value": "2022-12-02T12:00:00Z",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://cred:sql-password",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:local-admin",
+   "attribute": "rotatedAt",
+   "value": "2026-10-27T12:00:00Z",
+   "feed": "pam",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "pam://cred:local-admin",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:sql-da",
+   "attribute": "reviewedAt",
+   "value": "2025-03-01T12:00:00Z",
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://m:sql-da",
+    "locator": "field:reviewedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:backup-da",
+   "attribute": "reviewedAt",
+   "value": "2025-03-01T12:00:00Z",
+   "feed": "cmdb",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "cmdb://m:backup-da",
+    "locator": "field:reviewedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:backup-share",
+   "attribute": "lastUsed",
+   "value": "never",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://g:backup-share",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "a:sync-ga",
+   "attribute": "lastUsed",
+   "value": "never",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://a:sync-ga",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "svc:backup",
+   "attribute": "lastAuth",
+   "value": "2026-02-04T12:00:00Z",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://svc:backup",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "svc:backup",
+   "attribute": "owner",
+   "value": "infrastructure",
+   "feed": "cmdb",
+   "observedAt": "2026-11-10T16:00:00Z",
+   "evidence": {
+    "ref": "cmdb://svc:backup",
+    "locator": "field:owner",
+    "collectedAt": "2026-11-10T16:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:backup",
+   "attribute": "owner",
+   "value": "unassigned",
+   "feed": "dir",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "dir://svc:backup",
+    "locator": "field:owner",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:adm-omar",
+   "attribute": "lastAuth",
+   "value": "2026-11-29T12:00:00Z",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://user:adm-omar",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:helpdesk-reset",
+   "attribute": "lastUsed",
+   "value": "2026-11-22T12:00:00Z",
+   "feed": "siem",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "siem://g:helpdesk-reset",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  }
+ ],
+ "adjudications": [],
+ "duties": [
+  {
+   "id": "d:payments",
+   "name": "Create a payment and approve it",
+   "a": [
+    {
+     "to": "app:payments",
+     "action": "write"
+    }
+   ],
+   "b": [
+    {
+     "to": "app:payments",
+     "action": "approve"
+    }
+   ]
+  }
+ ],
+ "schemes": [
+  {
+   "id": "active-directory",
+   "rules": [
+    {
+     "match": "Enroll-With-Supplied-Subject",
+     "actions": [
+      "write"
+     ],
+     "hazard": "createCredential",
+     "note": "A certificate template that lets the requester name the subject. Defined by this dataset."
+    }
+   ]
+  },
+  {
+   "id": "payments-app",
+   "name": "Payments application roles",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "role",
+   "rules": [
+    {
+     "match": "PaymentCreator",
+     "actions": [
+      "read",
+      "write"
+     ]
+    },
+    {
+     "match": "PaymentApprover",
+     "actions": [
+      "read",
+      "approve"
+     ]
+    },
+    {
+     "match": "PaymentAdmin",
+     "actions": [
+      "admin"
+     ]
+    }
+   ],
+   "sets": []
+  }
+ ]
+}

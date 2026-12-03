@@ -1,0 +1,2294 @@
+{
+ "whoamami": "1",
+ "meta": {
+  "id": "dashi-labs",
+  "title": "Dashi Labs: cloud-native SaaS",
+  "description": "Three cloud accounts, single sign-on, a pipeline that deploys to production, and a bucket the internet can read.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real access drifts and how real intrusions move are intended.",
+  "dormantDays": 90,
+  "credentialMaxAgeDays": 90,
+  "reviewDays": 180,
+  "pivots": [
+   {
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=dashi-labs&select={ref}"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "cloud-api",
+   "name": "Cloud control plane",
+   "class": "controlPlane",
+   "mechanism": "provider-api",
+   "refreshSeconds": 3600,
+   "collector": "inventory-export",
+   "version": "2.4"
+  },
+  {
+   "id": "cloud-iam",
+   "name": "Cloud IAM",
+   "class": "identityAndAccess",
+   "mechanism": "provider-api",
+   "refreshSeconds": 3600,
+   "collector": "iam-export",
+   "version": "2.4"
+  },
+  {
+   "id": "idp",
+   "name": "Workforce identity provider",
+   "class": "identityAndAccess",
+   "mechanism": "idp-api",
+   "refreshSeconds": 3600,
+   "collector": "scim-export",
+   "version": "1.9"
+  },
+  {
+   "id": "vcs",
+   "name": "Source hosting",
+   "class": "controlPlane",
+   "mechanism": "vcs-api",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "audit-log",
+   "name": "Cloud audit trail",
+   "class": "eventStore",
+   "mechanism": "log-pipeline",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "posture",
+   "name": "Entitlement analyzer",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "cloud-api",
+    "cloud-iam"
+   ],
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "hr",
+   "name": "People system",
+   "class": "declaredRecord",
+   "mechanism": "hr-export",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "access-register",
+   "name": "Approved access register",
+   "class": "declaredRecord",
+   "mechanism": "ticket-export",
+   "refreshSeconds": 604800
+  }
+ ],
+ "realms": [
+  {
+   "id": "internet",
+   "name": "Internet",
+   "kind": "external"
+  },
+  {
+   "id": "workforce",
+   "name": "Workforce directory",
+   "kind": "identity"
+  },
+  {
+   "id": "vcs-org",
+   "name": "Source hosting organization",
+   "kind": "saas"
+  },
+  {
+   "id": "org",
+   "name": "Cloud organization",
+   "kind": "organization"
+  },
+  {
+   "id": "prod",
+   "name": "Production account",
+   "kind": "account",
+   "parent": "org"
+  },
+  {
+   "id": "shared",
+   "name": "Shared services account",
+   "kind": "account",
+   "parent": "org"
+  },
+  {
+   "id": "staging",
+   "name": "Staging account",
+   "kind": "account",
+   "parent": "org"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "anon:internet",
+   "kind": "anonymous",
+   "name": "Anyone on the internet",
+   "realm": "internet"
+  },
+  {
+   "id": "user:aiko",
+   "kind": "human",
+   "name": "Aiko N.",
+   "realm": "workforce",
+   "ref": "user:aiko"
+  },
+  {
+   "id": "user:bram",
+   "kind": "human",
+   "name": "Bram D.",
+   "realm": "workforce",
+   "ref": "user:bram"
+  },
+  {
+   "id": "user:chidi",
+   "kind": "human",
+   "name": "Chidi O.",
+   "realm": "workforce",
+   "ref": "user:chidi"
+  },
+  {
+   "id": "user:dana",
+   "kind": "human",
+   "name": "Dana R.",
+   "realm": "workforce",
+   "ref": "user:dana"
+  },
+  {
+   "id": "ext:contractor",
+   "kind": "external",
+   "name": "Eko Consulting engineer",
+   "realm": "workforce"
+  },
+  {
+   "id": "grp:sre",
+   "kind": "group",
+   "name": "Site reliability",
+   "realm": "workforce"
+  },
+  {
+   "id": "grp:developers",
+   "kind": "group",
+   "name": "Developers",
+   "realm": "workforce"
+  },
+  {
+   "id": "idp:sso",
+   "kind": "authority",
+   "name": "Single sign-on",
+   "realm": "workforce",
+   "type": "identity provider"
+  },
+  {
+   "id": "role:org-admin",
+   "kind": "role",
+   "name": "org-admin",
+   "realm": "org"
+  },
+  {
+   "id": "role:breakglass",
+   "kind": "role",
+   "name": "breakglass-admin",
+   "realm": "org",
+   "ref": "role:breakglass"
+  },
+  {
+   "id": "role:readonly-audit",
+   "kind": "role",
+   "name": "readonly-audit",
+   "realm": "org",
+   "ref": "role:readonly-audit"
+  },
+  {
+   "id": "role:ci-deploy",
+   "kind": "role",
+   "name": "ci-deploy",
+   "realm": "shared",
+   "ref": "role:ci-deploy"
+  },
+  {
+   "id": "role:checkout-pods",
+   "kind": "role",
+   "name": "checkout-workload",
+   "realm": "prod",
+   "ref": "role:checkout-pods"
+  },
+  {
+   "id": "svc:ci",
+   "kind": "service",
+   "name": "Pipeline runner identity",
+   "realm": "shared"
+  },
+  {
+   "id": "svc:backup-legacy",
+   "kind": "service",
+   "name": "Legacy backup user",
+   "realm": "prod"
+  },
+  {
+   "id": "svc:orders-db",
+   "kind": "service",
+   "name": "orders database owner login",
+   "realm": "prod"
+  },
+  {
+   "id": "key:ci-token",
+   "kind": "credential",
+   "name": "Pipeline deploy token",
+   "realm": "shared",
+   "form": "token",
+   "ref": "key:ci-token"
+  },
+  {
+   "id": "key:db-password",
+   "kind": "credential",
+   "name": "orders database password",
+   "realm": "prod",
+   "form": "password"
+  },
+  {
+   "id": "key:backup-access",
+   "kind": "credential",
+   "name": "Legacy backup access key",
+   "realm": "prod",
+   "form": "access key"
+  },
+  {
+   "id": "acct:prod",
+   "kind": "resource",
+   "name": "Production account",
+   "realm": "prod",
+   "type": "account"
+  },
+  {
+   "id": "bucket:exports",
+   "kind": "resource",
+   "name": "exports bucket",
+   "realm": "prod",
+   "type": "bucket",
+   "crown": true,
+   "ref": "bucket:exports"
+  },
+  {
+   "id": "bucket:invoices",
+   "kind": "resource",
+   "name": "invoices bucket",
+   "realm": "prod",
+   "type": "bucket",
+   "crown": true,
+   "ref": "bucket:invoices"
+  },
+  {
+   "id": "db:orders",
+   "kind": "resource",
+   "name": "orders database",
+   "realm": "prod",
+   "type": "database",
+   "crown": true
+  },
+  {
+   "id": "secret:store",
+   "kind": "resource",
+   "name": "Secrets store",
+   "realm": "prod",
+   "type": "secret store",
+   "ref": "secret:store"
+  },
+  {
+   "id": "deploy:checkout-api",
+   "kind": "resource",
+   "name": "checkout-api workload",
+   "realm": "prod",
+   "type": "workload",
+   "ref": "deploy:checkout-api"
+  },
+  {
+   "id": "ci:pipeline",
+   "kind": "resource",
+   "name": "Deployment pipeline",
+   "realm": "shared",
+   "type": "pipeline",
+   "ref": "ci:pipeline"
+  },
+  {
+   "id": "repo:platform",
+   "kind": "resource",
+   "name": "platform repository",
+   "realm": "vcs-org",
+   "type": "repository"
+  },
+  {
+   "id": "hr:people",
+   "kind": "authority",
+   "name": "People system",
+   "realm": "workforce",
+   "type": "provisioning source"
+  },
+  {
+   "id": "user:legacy-admin",
+   "kind": "human",
+   "name": "Local organization owner",
+   "realm": "vcs-org"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c:bucket:exports",
+   "kind": "contains",
+   "from": "acct:prod",
+   "to": "bucket:exports"
+  },
+  {
+   "id": "c:bucket:invoices",
+   "kind": "contains",
+   "from": "acct:prod",
+   "to": "bucket:invoices"
+  },
+  {
+   "id": "c:db:orders",
+   "kind": "contains",
+   "from": "acct:prod",
+   "to": "db:orders"
+  },
+  {
+   "id": "c:secret:store",
+   "kind": "contains",
+   "from": "acct:prod",
+   "to": "secret:store"
+  },
+  {
+   "id": "c:deploy:checkout-api",
+   "kind": "contains",
+   "from": "acct:prod",
+   "to": "deploy:checkout-api"
+  },
+  {
+   "id": "m:aiko-sre",
+   "kind": "memberOf",
+   "from": "user:aiko",
+   "to": "grp:sre"
+  },
+  {
+   "id": "m:bram-dev",
+   "kind": "memberOf",
+   "from": "user:bram",
+   "to": "grp:developers"
+  },
+  {
+   "id": "m:dana-dev",
+   "kind": "memberOf",
+   "from": "user:dana",
+   "to": "grp:developers"
+  },
+  {
+   "id": "m:contractor-dev",
+   "kind": "memberOf",
+   "from": "ext:contractor",
+   "to": "grp:developers"
+  },
+  {
+   "id": "a:sre-breakglass",
+   "kind": "assumes",
+   "from": "grp:sre",
+   "to": "role:breakglass",
+   "assignment": "breakGlass",
+   "conditions": [
+    {
+     "kind": "mfa",
+     "value": "hardware key"
+    },
+    {
+     "kind": "approval",
+     "value": "incident commander"
+    }
+   ]
+  },
+  {
+   "id": "a:aiko-admin",
+   "kind": "assumes",
+   "from": "user:aiko",
+   "to": "role:org-admin",
+   "assignment": "eligible",
+   "conditions": [
+    {
+     "kind": "mfa",
+     "value": "hardware key"
+    }
+   ],
+   "validTo": "2027-03-01T00:00:00Z"
+  },
+  {
+   "id": "a:chidi-audit",
+   "kind": "assumes",
+   "from": "user:chidi",
+   "to": "role:readonly-audit",
+   "ref": "r:chidi-audit"
+  },
+  {
+   "id": "a:deploy-breakglass",
+   "kind": "assumes",
+   "from": "role:ci-deploy",
+   "to": "role:breakglass",
+   "basis": "role trust policy"
+  },
+  {
+   "id": "i:sso-admin",
+   "kind": "issuesFor",
+   "from": "idp:sso",
+   "to": "role:org-admin",
+   "mode": "federation",
+   "protocol": "saml"
+  },
+  {
+   "id": "f:sso-workforce",
+   "kind": "federates",
+   "from": "idp:sso",
+   "to": "workforce",
+   "protocol": "oidc",
+   "basis": "everyone signs in through it"
+  },
+  {
+   "id": "f:sso-vcs",
+   "kind": "federates",
+   "from": "idp:sso",
+   "to": "vcs-org",
+   "protocol": "saml"
+  },
+  {
+   "id": "p:sso-vcs",
+   "kind": "provisions",
+   "from": "idp:sso",
+   "to": "vcs-org",
+   "protocol": "scim"
+  },
+  {
+   "id": "p:hr-workforce",
+   "kind": "provisions",
+   "from": "hr:people",
+   "to": "workforce",
+   "protocol": "hr-driven"
+  },
+  {
+   "id": "g:legacy-repo",
+   "kind": "grants",
+   "from": "user:legacy-admin",
+   "to": "repo:platform",
+   "scheme": "github",
+   "sets": [
+    "Organization owner"
+   ]
+  },
+  {
+   "id": "g:audit-nosecret",
+   "kind": "grants",
+   "from": "role:readonly-audit",
+   "to": "secret:store",
+   "effect": "deny",
+   "actions": [
+    "read"
+   ],
+   "basis": "the read-only policy leaves out secret values"
+  },
+  {
+   "id": "g:admin-prod",
+   "kind": "grants",
+   "from": "role:org-admin",
+   "to": "acct:prod",
+   "scheme": "aws-iam",
+   "sets": [
+    "AdministratorAccess"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "g:breakglass-exports",
+   "kind": "grants",
+   "from": "role:breakglass",
+   "to": "bucket:exports",
+   "scheme": "aws-iam",
+   "permissions": [
+    "s3:*"
+   ]
+  },
+  {
+   "id": "g:breakglass-invoices",
+   "kind": "grants",
+   "from": "role:breakglass",
+   "to": "bucket:invoices",
+   "scheme": "aws-iam",
+   "permissions": [
+    "s3:*"
+   ]
+  },
+  {
+   "id": "g:audit-prod",
+   "kind": "grants",
+   "from": "role:readonly-audit",
+   "to": "acct:prod",
+   "scheme": "aws-iam",
+   "sets": [
+    "ReadOnlyAccess"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "g:pods-invoices",
+   "kind": "grants",
+   "from": "role:checkout-pods",
+   "to": "bucket:invoices",
+   "scheme": "aws-iam",
+   "permissions": [
+    "s3:GetObject",
+    "s3:PutObject"
+   ]
+  },
+  {
+   "id": "g:pods-secret",
+   "kind": "grants",
+   "from": "role:checkout-pods",
+   "to": "secret:store",
+   "scheme": "aws-iam",
+   "permissions": [
+    "secretsmanager:GetSecretValue"
+   ]
+  },
+  {
+   "id": "g:deploy-workload",
+   "kind": "grants",
+   "from": "role:ci-deploy",
+   "to": "deploy:checkout-api",
+   "scheme": "aws-iam",
+   "permissions": [
+    "ecs:UpdateService",
+    "ecs:RegisterTaskDefinition"
+   ]
+  },
+  {
+   "id": "g:deploy-passrole",
+   "kind": "grants",
+   "from": "role:ci-deploy",
+   "to": "role:checkout-pods",
+   "scheme": "aws-iam",
+   "permissions": [
+    "iam:PassRole"
+   ]
+  },
+  {
+   "id": "g:anon-exports",
+   "kind": "grants",
+   "from": "anon:internet",
+   "to": "bucket:exports",
+   "scheme": "aws-iam",
+   "permissions": [
+    "s3:GetObject"
+   ],
+   "basis": "bucket policy"
+  },
+  {
+   "id": "g:contractor-orders",
+   "kind": "grants",
+   "from": "ext:contractor",
+   "to": "db:orders",
+   "actions": [
+    "read",
+    "write"
+   ],
+   "validTo": "2027-01-31T00:00:00Z"
+  },
+  {
+   "id": "g:dev-repo",
+   "kind": "grants",
+   "from": "grp:developers",
+   "to": "repo:platform",
+   "scheme": "github",
+   "sets": [
+    "Write"
+   ]
+  },
+  {
+   "id": "g:bram-pipeline",
+   "kind": "grants",
+   "from": "user:bram",
+   "to": "ci:pipeline",
+   "scheme": "github",
+   "sets": [
+    "Admin"
+   ],
+   "ref": "r:bram-ci"
+  },
+  {
+   "id": "g:sso-admins",
+   "kind": "grants",
+   "from": "grp:sre",
+   "to": "idp:sso",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "id": "g:dbowner-orders",
+   "kind": "grants",
+   "from": "svc:orders-db",
+   "to": "db:orders",
+   "scheme": "postgresql",
+   "permissions": [
+    "ALL PRIVILEGES"
+   ]
+  },
+  {
+   "id": "g:backup-invoices",
+   "kind": "grants",
+   "from": "svc:backup-legacy",
+   "to": "bucket:invoices",
+   "scheme": "aws-iam",
+   "permissions": [
+    "s3:GetObject",
+    "s3:DeleteObject"
+   ]
+  },
+  {
+   "id": "g:guard-invoices",
+   "kind": "grants",
+   "from": "prod",
+   "to": "bucket:invoices",
+   "effect": "deny",
+   "actions": [
+    "delete"
+   ],
+   "basis": "organization guardrail"
+  },
+  {
+   "id": "h:ci-token",
+   "kind": "holds",
+   "from": "svc:ci",
+   "to": "key:ci-token"
+  },
+  {
+   "id": "s:pipeline-token",
+   "kind": "stores",
+   "from": "ci:pipeline",
+   "to": "key:ci-token",
+   "basis": "pipeline variable"
+  },
+  {
+   "id": "t:token-deploy",
+   "kind": "authenticatesAs",
+   "from": "key:ci-token",
+   "to": "role:ci-deploy"
+  },
+  {
+   "id": "s:store-dbpass",
+   "kind": "stores",
+   "from": "secret:store",
+   "to": "key:db-password"
+  },
+  {
+   "id": "t:dbpass-owner",
+   "kind": "authenticatesAs",
+   "from": "key:db-password",
+   "to": "svc:orders-db"
+  },
+  {
+   "id": "h:backup-key",
+   "kind": "holds",
+   "from": "svc:backup-legacy",
+   "to": "key:backup-access"
+  },
+  {
+   "id": "r:workload-role",
+   "kind": "runsAs",
+   "from": "deploy:checkout-api",
+   "to": "role:checkout-pods"
+  },
+  {
+   "id": "o:aiko-breakglass",
+   "kind": "owns",
+   "from": "user:aiko",
+   "to": "role:breakglass"
+  },
+  {
+   "id": "o:sre-pipeline",
+   "kind": "owns",
+   "from": "grp:sre",
+   "to": "ci:pipeline"
+  },
+  {
+   "id": "o:aiko-backup",
+   "kind": "owns",
+   "from": "user:aiko",
+   "to": "svc:backup-legacy"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "anon:internet",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://anon:internet",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:aiko",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:aiko",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:aiko",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:aiko",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:bram",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:bram",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:bram",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:bram",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:chidi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:chidi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:chidi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:chidi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:dana",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:dana",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:contractor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://ext:contractor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "grp:sre",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://grp:sre",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "grp:developers",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://grp:developers",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "idp:sso",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://idp:sso",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "idp:sso",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://idp:sso",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:org-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://role:org-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://role:breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://role:breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "role:readonly-audit",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://role:readonly-audit",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:readonly-audit",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://role:readonly-audit",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "role:ci-deploy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://role:ci-deploy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "role:checkout-pods",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://role:checkout-pods",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "svc:ci",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://svc:ci",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "svc:backup-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://svc:backup-legacy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "svc:orders-db",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://svc:orders-db",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:ci-token",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://key:ci-token",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:ci-token",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://key:ci-token",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "key:db-password",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://key:db-password",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:backup-access",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://key:backup-access",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "acct:prod",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://acct:prod",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "bucket:exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://bucket:exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "bucket:exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "posture",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "posture://bucket:exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "bucket:invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://bucket:invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "bucket:invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "posture",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "posture://bucket:invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "db:orders",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://db:orders",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "secret:store",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://secret:store",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "deploy:checkout-api",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://deploy:checkout-api",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "ci:pipeline",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://ci:pipeline",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "ci:pipeline",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://ci:pipeline",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "repo:platform",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://repo:platform",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "c:bucket:exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://c:bucket:exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:bucket:invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://c:bucket:invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:db:orders",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://c:db:orders",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:secret:store",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://c:secret:store",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "c:deploy:checkout-api",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://c:deploy:checkout-api",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "m:aiko-sre",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://m:aiko-sre",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "m:bram-dev",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://m:bram-dev",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "m:dana-dev",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://m:dana-dev",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:sre-breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://a:sre-breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:sre-breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://a:sre-breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "a:aiko-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://a:aiko-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:aiko-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://a:aiko-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:chidi-audit",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://a:chidi-audit",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "a:chidi-audit",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://a:chidi-audit",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "a:deploy-breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://a:deploy-breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "i:sso-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://i:sso-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "hr:people",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://hr:people",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:legacy-admin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://user:legacy-admin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "f:sso-workforce",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://f:sso-workforce",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "f:sso-vcs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://f:sso-vcs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "f:sso-vcs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://f:sso-vcs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "p:sso-vcs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://p:sso-vcs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "p:sso-vcs",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://p:sso-vcs",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "p:hr-workforce",
+   "attribute": "exists",
+   "value": true,
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://p:hr-workforce",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "p:hr-workforce",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://p:hr-workforce",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:legacy-repo",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://g:legacy-repo",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:legacy-admin",
+   "attribute": "federation",
+   "value": "local",
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://user:legacy-admin",
+    "locator": "field:federation",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:legacy-admin",
+   "attribute": "provisioning",
+   "value": "manual",
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://user:legacy-admin",
+    "locator": "field:provisioning",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:legacy-admin",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://user:legacy-admin",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:audit-nosecret",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:audit-nosecret",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:admin-prod",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:admin-prod",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:breakglass-exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:breakglass-exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:breakglass-invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:breakglass-invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:audit-prod",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:audit-prod",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:audit-prod",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://g:audit-prod",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:pods-invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:pods-invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:pods-secret",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:pods-secret",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:deploy-workload",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:deploy-workload",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:deploy-passrole",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:deploy-passrole",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:anon-exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://g:anon-exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:anon-exports",
+   "attribute": "exists",
+   "value": true,
+   "feed": "posture",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "posture://g:anon-exports",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:contractor-orders",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:contractor-orders",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:contractor-orders",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://g:contractor-orders",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:dev-repo",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://g:dev-repo",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:bram-pipeline",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://g:bram-pipeline",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:sso-admins",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://g:sso-admins",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:dbowner-orders",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://g:dbowner-orders",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:backup-invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:backup-invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:guard-invoices",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://g:guard-invoices",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "h:ci-token",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://h:ci-token",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "s:pipeline-token",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vcs",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "vcs://s:pipeline-token",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "t:token-deploy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://t:token-deploy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "s:store-dbpass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://s:store-dbpass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "t:dbpass-owner",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://t:dbpass-owner",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "h:backup-key",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://h:backup-key",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "r:workload-role",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://r:workload-role",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "r:workload-role",
+   "attribute": "exists",
+   "value": true,
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://r:workload-role",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "o:aiko-breakglass",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://o:aiko-breakglass",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:sre-pipeline",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://o:sre-pipeline",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:aiko-backup",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://o:aiko-backup",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:aiko",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:aiko",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:bram",
+   "attribute": "mfa",
+   "value": "none",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:bram",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:chidi",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:chidi",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "mfa",
+   "value": "weak",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:dana",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "ext:contractor",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://ext:contractor",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:aiko",
+   "attribute": "status",
+   "value": "active",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:aiko",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:aiko",
+   "attribute": "status",
+   "value": "active",
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:aiko",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:bram",
+   "attribute": "status",
+   "value": "active",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:bram",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:bram",
+   "attribute": "status",
+   "value": "active",
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:bram",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:chidi",
+   "attribute": "status",
+   "value": "active",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:chidi",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:chidi",
+   "attribute": "status",
+   "value": "active",
+   "feed": "hr",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:chidi",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "status",
+   "value": "active",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:dana",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "status",
+   "value": "terminated",
+   "feed": "hr",
+   "observedAt": "2026-11-30T06:00:00Z",
+   "evidence": {
+    "ref": "hr://user:dana",
+    "locator": "field:status",
+    "collectedAt": "2026-11-30T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:dana",
+   "attribute": "lastAuth",
+   "value": "2026-10-21T12:00:00Z",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:dana",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "svc:backup-legacy",
+   "attribute": "lastAuth",
+   "value": "2026-05-03T12:00:00Z",
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://svc:backup-legacy",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:ci-token",
+   "attribute": "rotatedAt",
+   "value": "2025-11-07T12:00:00Z",
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://key:ci-token",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:backup-access",
+   "attribute": "createdAt",
+   "value": "2024-10-02T12:00:00Z",
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://key:backup-access",
+    "locator": "field:createdAt",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:db-password",
+   "attribute": "rotatedAt",
+   "value": "2026-11-11T12:00:00Z",
+   "feed": "cloud-api",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-api://key:db-password",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:contractor-orders",
+   "attribute": "lastUsed",
+   "value": "2026-06-14T12:00:00Z",
+   "feed": "audit-log",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "audit-log://g:contractor-orders",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:backup-invoices",
+   "attribute": "lastUsed",
+   "value": "never",
+   "feed": "audit-log",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "audit-log://g:backup-invoices",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:admin-prod",
+   "attribute": "lastUsed",
+   "value": "2026-11-28T12:00:00Z",
+   "feed": "audit-log",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "audit-log://g:admin-prod",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:anon-exports",
+   "attribute": "lastUsed",
+   "value": "2026-12-01T11:00:00Z",
+   "feed": "audit-log",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "audit-log://g:anon-exports",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "a:sre-breakglass",
+   "attribute": "reviewedAt",
+   "value": "2026-01-25T12:00:00Z",
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://a:sre-breakglass",
+    "locator": "field:reviewedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "a:chidi-audit",
+   "attribute": "reviewedAt",
+   "value": "2026-10-17T12:00:00Z",
+   "feed": "access-register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "access-register://a:chidi-audit",
+    "locator": "field:reviewedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "a:deploy-breakglass",
+   "attribute": "lastUsed",
+   "value": "never",
+   "feed": "audit-log",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "audit-log://a:deploy-breakglass",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:contractor-orders",
+   "attribute": "exists",
+   "value": false,
+   "feed": "access-register",
+   "observedAt": "2026-11-14T20:00:00Z",
+   "evidence": {
+    "ref": "access-register://ticket/REQ-2291",
+    "locator": "record",
+    "collectedAt": "2026-11-14T20:00:00Z"
+   }
+  },
+  {
+   "subject": "bucket:exports",
+   "attribute": "classification",
+   "value": "internal",
+   "feed": "access-register",
+   "observedAt": "2026-11-23T04:00:00Z",
+   "evidence": {
+    "ref": "access-register://bucket:exports",
+    "locator": "field:classification",
+    "collectedAt": "2026-11-23T04:00:00Z"
+   }
+  },
+  {
+   "subject": "bucket:exports",
+   "attribute": "classification",
+   "value": "public",
+   "feed": "posture",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "posture://bucket:exports",
+    "locator": "field:classification",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:ci",
+   "attribute": "purpose",
+   "value": "runs deployments",
+   "feed": "cloud-iam",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "cloud-iam://svc:ci",
+    "locator": "field:purpose",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "bucket:exports",
+   "attribute": "classification",
+   "value": "public by design",
+   "author": "Aiko N.",
+   "decidedAt": "2026-11-19T12:00:00Z",
+   "note": "Holds published reports only. The register entry is out of date."
+  }
+ ],
+ "duties": [
+  {
+   "id": "d:change-control",
+   "name": "Write code and control the pipeline that ships it",
+   "a": [
+    {
+     "to": "repo:platform",
+     "action": "write"
+    }
+   ],
+   "b": [
+    {
+     "to": "ci:pipeline",
+     "action": "admin"
+    }
+   ]
+  }
+ ],
+ "schemes": []
+}

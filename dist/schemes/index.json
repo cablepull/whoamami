@@ -1,0 +1,302 @@
+{
+ "whoamami": "0.1.0",
+ "schemes": [
+  {
+   "id": "active-directory",
+   "name": "Active Directory object rights",
+   "vendor": "Microsoft",
+   "models": [
+    "DAC",
+    "ACL"
+   ],
+   "grammar": "ActiveDirectoryRights name, or an extended right name",
+   "rules": 45,
+   "sets": 0,
+   "json": "active-directory.json",
+   "script": "active-directory.js"
+  },
+  {
+   "id": "alibaba-ram",
+   "name": "Alibaba Cloud Resource Access Management",
+   "vendor": "Alibaba Cloud",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service:Action",
+   "rules": 48,
+   "sets": 6,
+   "json": "alibaba-ram.json",
+   "script": "alibaba-ram.js"
+  },
+  {
+   "id": "aws-iam",
+   "name": "AWS Identity and Access Management",
+   "vendor": "Amazon Web Services",
+   "models": [
+    "RBAC",
+    "ABAC",
+    "ACL"
+   ],
+   "grammar": "service:Action",
+   "rules": 155,
+   "sets": 5,
+   "json": "aws-iam.json",
+   "script": "aws-iam.js"
+  },
+  {
+   "id": "azure-rbac",
+   "name": "Azure role-based access control",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "Provider/resourceType/.../operation",
+   "rules": 30,
+   "sets": 5,
+   "json": "azure-rbac.json",
+   "script": "azure-rbac.js"
+  },
+  {
+   "id": "crud",
+   "name": "Generic create, read, update, delete",
+   "vendor": "",
+   "models": [
+    "RBAC",
+    "ACL"
+   ],
+   "grammar": "verb",
+   "rules": 53,
+   "sets": 0,
+   "json": "crud.json",
+   "script": "crud.js"
+  },
+  {
+   "id": "entra-roles",
+   "name": "Microsoft Entra built-in roles",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "microsoft.directory/object/property/task",
+   "rules": 11,
+   "sets": 23,
+   "json": "entra-roles.json",
+   "script": "entra-roles.js"
+  },
+  {
+   "id": "gcp-iam",
+   "name": "Google Cloud IAM",
+   "vendor": "Google",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service.resource.verb",
+   "rules": 82,
+   "sets": 12,
+   "json": "gcp-iam.json",
+   "script": "gcp-iam.js"
+  },
+  {
+   "id": "github",
+   "name": "GitHub repository roles",
+   "vendor": "GitHub",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "role or permission name",
+   "rules": 8,
+   "sets": 6,
+   "json": "github.json",
+   "script": "github.js"
+  },
+  {
+   "id": "ibm-cloud-iam",
+   "name": "IBM Cloud IAM roles",
+   "vendor": "IBM",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "role name",
+   "rules": 7,
+   "sets": 7,
+   "json": "ibm-cloud-iam.json",
+   "script": "ibm-cloud-iam.js"
+  },
+  {
+   "id": "kubernetes-rbac",
+   "name": "Kubernetes RBAC",
+   "vendor": "Kubernetes",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "verb, or \"verb resource[/subresource]\"",
+   "rules": 39,
+   "sets": 4,
+   "json": "kubernetes-rbac.json",
+   "script": "kubernetes-rbac.js"
+  },
+  {
+   "id": "linux-capabilities",
+   "name": "Linux capabilities",
+   "vendor": "Linux",
+   "models": [
+    "capability"
+   ],
+   "grammar": "CAP_NAME",
+   "rules": 43,
+   "sets": 0,
+   "json": "linux-capabilities.json",
+   "script": "linux-capabilities.js"
+  },
+  {
+   "id": "microsoft-graph",
+   "name": "Microsoft Graph permissions",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "Resource.Operation[.Constraint]",
+   "rules": 38,
+   "sets": 0,
+   "json": "microsoft-graph.json",
+   "script": "microsoft-graph.js"
+  },
+  {
+   "id": "oci-policy",
+   "name": "Oracle Cloud Infrastructure policy verbs",
+   "vendor": "Oracle",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "verb resource-type",
+   "rules": 19,
+   "sets": 0,
+   "json": "oci-policy.json",
+   "script": "oci-policy.js"
+  },
+  {
+   "id": "oidc-scopes",
+   "name": "OpenID Connect standard scopes",
+   "vendor": "OpenID Foundation",
+   "models": [
+    "capability"
+   ],
+   "grammar": "scope",
+   "rules": 6,
+   "sets": 0,
+   "json": "oidc-scopes.json",
+   "script": "oidc-scopes.js"
+  },
+  {
+   "id": "posix-mode",
+   "name": "POSIX file modes",
+   "vendor": "",
+   "models": [
+    "DAC"
+   ],
+   "grammar": "r, w, x in any combination; setuid, setgid, sticky, owner",
+   "rules": 13,
+   "sets": 0,
+   "json": "posix-mode.json",
+   "script": "posix-mode.js"
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL privileges",
+   "vendor": "PostgreSQL",
+   "models": [
+    "DAC",
+    "RBAC"
+   ],
+   "grammar": "privilege keyword",
+   "rules": 23,
+   "sets": 0,
+   "json": "postgresql.json",
+   "script": "postgresql.js"
+  },
+  {
+   "id": "sudoers",
+   "name": "sudo rules",
+   "vendor": "",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "the command part of a sudoers rule, with any tag",
+   "rules": 5,
+   "sets": 0,
+   "json": "sudoers.json",
+   "script": "sudoers.js"
+  },
+  {
+   "id": "tencent-cam",
+   "name": "Tencent Cloud Access Management",
+   "vendor": "Tencent Cloud",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service:Action",
+   "rules": 27,
+   "sets": 4,
+   "json": "tencent-cam.json",
+   "script": "tencent-cam.js"
+  },
+  {
+   "id": "vault",
+   "name": "HashiCorp Vault policy capabilities",
+   "vendor": "HashiCorp",
+   "models": [
+    "ACL"
+   ],
+   "grammar": "capability",
+   "rules": 10,
+   "sets": 0,
+   "json": "vault.json",
+   "script": "vault.js"
+  },
+  {
+   "id": "windows-file",
+   "name": "Windows file and directory access rights",
+   "vendor": "Microsoft",
+   "models": [
+    "DAC",
+    "ACL"
+   ],
+   "grammar": "access right constant, or a simple permission name",
+   "rules": 32,
+   "sets": 0,
+   "json": "windows-file.json",
+   "script": "windows-file.js"
+  },
+  {
+   "id": "windows-privileges",
+   "name": "Windows privileges",
+   "vendor": "Microsoft",
+   "models": [
+    "capability"
+   ],
+   "grammar": "SeNamePrivilege",
+   "rules": 37,
+   "sets": 0,
+   "json": "windows-privileges.json",
+   "script": "windows-privileges.js"
+  },
+  {
+   "id": "yandex-cloud",
+   "name": "Yandex Cloud IAM roles",
+   "vendor": "Yandex Cloud",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "service.resource.role, or a primitive role",
+   "rules": 57,
+   "sets": 4,
+   "json": "yandex-cloud.json",
+   "script": "yandex-cloud.js"
+  }
+ ]
+}

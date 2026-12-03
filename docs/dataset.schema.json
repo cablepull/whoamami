@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cablepull.github.io/whoamami/dataset.schema.json",
+  "title": "Whoamami dataset, contract 1",
+  "type": "object",
+  "required": ["whoamami", "meta"],
+  "properties": {
+    "whoamami": { "const": "1" },
+    "meta": { "type": "object", "required": ["asOf"], "properties": {
+      "id": { "type": "string" }, "title": { "type": "string" }, "description": { "type": "string" }, "disclaimer": { "type": "string" }, "asOf": { "$ref": "#/$defs/time" },
+      "dormantDays": { "type": "number", "minimum": 0 }, "credentialMaxAgeDays": { "type": "number", "minimum": 0 }, "reviewDays": { "type": "number", "minimum": 0 },
+      "pivots": { "type": "array", "items": { "type": "object", "required": ["template"], "properties": { "label": { "type": "string" }, "template": { "type": "string" } } } } } },
+    "feeds": { "type": "array", "items": { "type": "object", "required": ["id", "class"], "properties": {
+      "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" },
+      "class": { "enum": ["controlPlane", "identityAndAccess", "runtimeSensor", "eventStore", "derivedAnalyzer", "declaredRecord", "humanAdjudication", "referenceKnowledge"] },
+      "derivation": { "enum": ["direct", "derived"] }, "upstream": { "type": "array", "items": { "type": "string" } }, "mechanism": { "type": "string" }, "refreshSeconds": { "type": "number", "minimum": 0 }, "collector": { "type": "string" }, "version": { "type": "string" } } } },
+    "realms": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "kind": { "type": "string" }, "parent": { "type": "string" } } } },
+    "nodes": { "type": "array", "items": { "type": "object", "required": ["id", "kind"], "properties": {
+      "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "realm": { "type": "string" }, "type": { "type": "string" }, "form": { "type": "string" }, "crown": { "type": "boolean" }, "ref": { "type": "string" },
+      "kind": { "enum": ["human", "service", "agent", "device", "external", "anonymous", "group", "role", "credential", "authority", "resource"] } } } },
+    "edges": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "from", "to"], "properties": {
+      "id": { "type": "string", "minLength": 1 }, "from": { "type": "string" }, "to": { "type": "string" },
+      "kind": { "enum": ["memberOf", "assumes", "grants", "holds", "stores", "authenticatesAs", "runsAs", "issuesFor", "federates", "provisions", "contains", "owns"] },
+      "actions": { "type": "array", "items": { "type": "string" } }, "scheme": { "type": "string" }, "permissions": { "type": "array", "items": { "type": "string" } }, "sets": { "type": "array", "items": { "type": "string" } },
+      "effect": { "enum": ["allow", "deny", "limit"] }, "inherit": { "type": "boolean" }, "assignment": { "enum": ["standing", "eligible", "jit", "breakGlass"] },
+      "conditions": { "type": "array", "items": { "type": "object", "required": ["kind"], "properties": { "kind": { "type": "string" }, "key": { "type": "string" }, "op": { "type": "string" }, "value": { "type": ["string", "number", "boolean"] } } } },
+      "validFrom": { "$ref": "#/$defs/time" }, "validTo": { "$ref": "#/$defs/time" }, "protocol": { "type": "string" }, "mode": { "type": "string" }, "basis": { "type": "string" } } } },
+    "claims": { "type": "array", "items": { "type": "object", "required": ["subject", "attribute", "value", "feed", "observedAt"], "properties": {
+      "subject": { "type": "string" }, "attribute": { "type": "string", "minLength": 1 }, "value": { "type": ["string", "number", "boolean"] }, "feed": { "type": "string" }, "observedAt": { "$ref": "#/$defs/time" }, "method": { "type": "string" },
+      "evidence": { "type": "object", "properties": { "ref": { "type": "string" }, "locator": { "type": "string" }, "digest": { "type": "string" }, "collectedAt": { "type": "string" } } } } } },
+    "adjudications": { "type": "array", "items": { "type": "object", "required": ["subject", "attribute", "value", "decidedAt"], "properties": {
+      "subject": { "type": "string" }, "attribute": { "type": "string" }, "value": { "type": ["string", "number", "boolean"] }, "author": { "type": "string" }, "decidedAt": { "$ref": "#/$defs/time" }, "note": { "type": "string" } } } },
+    "duties": { "type": "array", "items": { "type": "object", "required": ["id", "a", "b"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "a": { "$ref": "#/$defs/side" }, "b": { "$ref": "#/$defs/side" } } } },
+    "schemes": { "type": "array", "items": { "$ref": "#/$defs/scheme" } }
+  },
+  "$defs": {
+    "time": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "side": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["to", "action"], "properties": { "to": { "type": "string" }, "action": { "type": "string" } } } },
+    "scheme": { "type": "object", "required": ["id"], "properties": {
+      "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "vendor": { "type": "string" }, "models": { "type": "array", "items": { "type": "string" } }, "grammar": { "type": "string" }, "caseInsensitive": { "type": "boolean" },
+      "reference": { "type": "array", "items": { "type": "object", "properties": { "title": { "type": "string" }, "url": { "type": "string" } } } }, "verified": { "type": "string" },
+      "rules": { "type": "array", "items": { "type": "object", "required": ["match", "actions"], "properties": { "match": { "type": "string" }, "actions": { "type": "array", "items": { "type": "string" } }, "hazard": { "type": "string" }, "note": { "type": "string" } } } },
+      "sets": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "permissions": { "type": "array", "items": { "type": "string" } }, "actions": { "type": "array", "items": { "type": "string" } }, "hazards": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } } } } } }
+  }
+}

@@ -1,0 +1,381 @@
+{
+ "id": "alibaba-ram",
+ "name": "Alibaba Cloud Resource Access Management",
+ "vendor": "Alibaba Cloud",
+ "models": [
+  "RBAC",
+  "ABAC"
+ ],
+ "grammar": "service:Action",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "RAM authorization reference",
+   "url": "https://www.alibabacloud.com/help/en/ram/api-ram"
+  },
+  {
+   "title": "Services that work with RAM",
+   "url": "https://help.aliyun.com/en/ram/product-overview/services-that-work-with-ram"
+  }
+ ],
+ "verified": "The ram: and sts: actions named below were read from the RAM authorization reference on 2026-12-02, and the system policy names from Alibaba Cloud documentation. That reference lists no actions for SAML or OIDC providers, so none are included. The verb rules follow the same convention as the named actions and are not scored against a full action list.",
+ "rules": [
+  {
+   "match": "\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "\\*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "ram:\\*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "sts:\\*",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "ram:PassRole",
+   "actions": [
+    "use"
+   ],
+   "hazard": "passRole"
+  },
+  {
+   "match": "sts:AssumeRole",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "ram:CreateAccessKey",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "ram:CreateLoginProfile",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "ram:UpdateLoginProfile",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "ram:ChangePassword",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "ram:UpdateAccessKey",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "ram:AttachPolicyToUser",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:AttachPolicyToGroup",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:AttachPolicyToRole",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:CreatePolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:CreatePolicyVersion",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:SetDefaultPolicyVersion",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:UpdateRole",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:CreateRole",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:AddUserToGroup",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:DetachPolicyFromUser",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:DetachPolicyFromGroup",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:DetachPolicyFromRole",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "ram:UnbindMFADevice",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "weakenAuthentication"
+  },
+  {
+   "match": "ram:DeleteVirtualMFADevice",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "weakenAuthentication"
+  },
+  {
+   "match": "ram:SetSecurityPreference",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "weakenAuthentication"
+  },
+  {
+   "match": "ram:SetPasswordPolicy",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "weakenAuthentication"
+  },
+  {
+   "match": "ram:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "ram:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "ram:*",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "*:\\*",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "*:Get*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:List*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Describe*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Query*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Search*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Check*",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*:Delete*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Remove*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Release*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Detach*",
+   "actions": [
+    "delete"
+   ]
+  },
+  {
+   "match": "*:Run*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Start*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Stop*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Reboot*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Invoke*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*:Execute*",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*",
+   "actions": [
+    "write"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "AdministratorAccess",
+   "permissions": [
+    "*"
+   ],
+   "hazards": [
+    "managePermissions"
+   ],
+   "note": "Alibaba Cloud flags this system policy as high-risk."
+  },
+  {
+   "name": "AliyunRAMFullAccess",
+   "permissions": [
+    "ram:*"
+   ],
+   "note": "Alibaba Cloud flags this system policy as high-risk."
+  },
+  {
+   "name": "AliyunOSSFullAccess",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "name": "AliyunOSSReadOnlyAccess",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "name": "AliyunECSFullAccess",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "name": "AliyunECSReadOnlyAccess",
+   "actions": [
+    "read"
+   ]
+  }
+ ]
+}

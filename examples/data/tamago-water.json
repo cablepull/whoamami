@@ -1,0 +1,1419 @@
+{
+ "whoamami": "1",
+ "meta": {
+  "id": "tamago-water",
+  "title": "Tamago Water: treatment plant",
+  "description": "A shared vendor login, an engineering workstation that can program every controller, and one person who can change safety logic and sign it off.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real access drifts and how real intrusions move are intended.",
+  "dormantDays": 90,
+  "credentialMaxAgeDays": 90,
+  "reviewDays": 180,
+  "pivots": [
+   {
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=tamago-water&select={ref}"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "remote-gw",
+   "name": "Remote access gateway",
+   "class": "identityAndAccess",
+   "mechanism": "gateway-export",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "plc-config",
+   "name": "Controller configuration",
+   "class": "controlPlane",
+   "mechanism": "project-export",
+   "refreshSeconds": 2592000
+  },
+  {
+   "id": "fw-config",
+   "name": "Firewall configuration",
+   "class": "controlPlane",
+   "refreshSeconds": 604800
+  },
+  {
+   "id": "os-accounts",
+   "name": "Host account inventory",
+   "class": "runtimeSensor",
+   "mechanism": "host-script",
+   "refreshSeconds": 604800
+  },
+  {
+   "id": "historian",
+   "name": "Historian and session log",
+   "class": "eventStore",
+   "refreshSeconds": 3600
+  },
+  {
+   "id": "register",
+   "name": "Access register",
+   "class": "declaredRecord",
+   "refreshSeconds": 15552000
+  },
+  {
+   "id": "contract",
+   "name": "Vendor support contract",
+   "class": "declaredRecord"
+  }
+ ],
+ "realms": [
+  {
+   "id": "vendor",
+   "name": "Controller vendor",
+   "kind": "external"
+  },
+  {
+   "id": "it",
+   "name": "Corporate IT",
+   "kind": "network"
+  },
+  {
+   "id": "otdmz",
+   "name": "OT DMZ",
+   "kind": "network"
+  },
+  {
+   "id": "ops",
+   "name": "Operations",
+   "kind": "network"
+  },
+  {
+   "id": "control",
+   "name": "Control network",
+   "kind": "segment",
+   "parent": "ops"
+  },
+  {
+   "id": "sis",
+   "name": "Safety system",
+   "kind": "safety",
+   "parent": "control"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ext:tech-a",
+   "kind": "external",
+   "name": "Vendor technician A",
+   "realm": "vendor"
+  },
+  {
+   "id": "ext:tech-b",
+   "kind": "external",
+   "name": "Vendor technician B",
+   "realm": "vendor"
+  },
+  {
+   "id": "acct:vendor",
+   "kind": "service",
+   "name": "Shared vendor account",
+   "realm": "vendor",
+   "ref": "acct:vendor"
+  },
+  {
+   "id": "cred:vendor",
+   "kind": "credential",
+   "name": "Vendor account password",
+   "realm": "vendor",
+   "form": "password"
+  },
+  {
+   "id": "user:mei",
+   "kind": "human",
+   "name": "Mei K. (operator)",
+   "realm": "control"
+  },
+  {
+   "id": "user:taro",
+   "kind": "human",
+   "name": "Taro S. (operator)",
+   "realm": "control"
+  },
+  {
+   "id": "user:noor",
+   "kind": "human",
+   "name": "Noor H. (controls engineer)",
+   "realm": "ops"
+  },
+  {
+   "id": "user:pavel",
+   "kind": "human",
+   "name": "Pavel Z. (IT administrator)",
+   "realm": "it"
+  },
+  {
+   "id": "grp:engineers",
+   "kind": "group",
+   "name": "Controls engineers",
+   "realm": "ops"
+  },
+  {
+   "id": "acct:hmi",
+   "kind": "service",
+   "name": "Shared operator login",
+   "realm": "control"
+  },
+  {
+   "id": "cred:hmi-pin",
+   "kind": "credential",
+   "name": "Operator console PIN",
+   "realm": "control",
+   "form": "pin"
+  },
+  {
+   "id": "svc:eng-station",
+   "kind": "service",
+   "name": "Engineering software identity",
+   "realm": "ops"
+  },
+  {
+   "id": "gw:remote",
+   "kind": "resource",
+   "name": "Remote access gateway",
+   "realm": "otdmz",
+   "type": "gateway"
+  },
+  {
+   "id": "fw:otdmz",
+   "kind": "resource",
+   "name": "OT DMZ firewall",
+   "realm": "otdmz",
+   "type": "firewall",
+   "crown": true
+  },
+  {
+   "id": "wks:eng",
+   "kind": "resource",
+   "name": "Engineering workstation",
+   "realm": "ops",
+   "type": "workstation",
+   "ref": "wks:eng"
+  },
+  {
+   "id": "hmi:1",
+   "kind": "resource",
+   "name": "Operator console 1",
+   "realm": "control",
+   "type": "console",
+   "ref": "hmi:1"
+  },
+  {
+   "id": "srv:historian",
+   "kind": "resource",
+   "name": "Historian server",
+   "realm": "ops",
+   "type": "server"
+  },
+  {
+   "id": "plc:intake-1",
+   "kind": "resource",
+   "name": "Intake controller",
+   "realm": "control",
+   "type": "controller",
+   "ref": "plc:intake-1"
+  },
+  {
+   "id": "plc:dosing-1",
+   "kind": "resource",
+   "name": "Dosing controller",
+   "realm": "control",
+   "type": "controller",
+   "crown": true,
+   "ref": "plc:dosing-1"
+  },
+  {
+   "id": "plc:sis",
+   "kind": "resource",
+   "name": "Safety controller",
+   "realm": "sis",
+   "type": "safety controller",
+   "crown": true,
+   "ref": "plc:sis"
+  },
+  {
+   "id": "moc:safety",
+   "kind": "resource",
+   "name": "Safety change approvals",
+   "realm": "ops",
+   "type": "approval workflow"
+  }
+ ],
+ "edges": [
+  {
+   "id": "h:techa-vendor",
+   "kind": "holds",
+   "from": "ext:tech-a",
+   "to": "cred:vendor"
+  },
+  {
+   "id": "h:techb-vendor",
+   "kind": "holds",
+   "from": "ext:tech-b",
+   "to": "cred:vendor"
+  },
+  {
+   "id": "t:vendor",
+   "kind": "authenticatesAs",
+   "from": "cred:vendor",
+   "to": "acct:vendor"
+  },
+  {
+   "id": "g:vendor-gw",
+   "kind": "grants",
+   "from": "acct:vendor",
+   "to": "gw:remote",
+   "actions": [
+    "use"
+   ],
+   "conditions": [
+    {
+     "kind": "time",
+     "value": "agreed maintenance window"
+    }
+   ]
+  },
+  {
+   "id": "g:vendor-eng",
+   "kind": "grants",
+   "from": "acct:vendor",
+   "to": "wks:eng",
+   "actions": [
+    "execute"
+   ],
+   "basis": "remote desktop through the gateway"
+  },
+  {
+   "id": "r:eng-station",
+   "kind": "runsAs",
+   "from": "wks:eng",
+   "to": "svc:eng-station"
+  },
+  {
+   "id": "g:eng-intake-1",
+   "kind": "grants",
+   "from": "svc:eng-station",
+   "to": "plc:intake-1",
+   "scheme": "ics",
+   "permissions": [
+    "program"
+   ],
+   "ref": "r:eng-intake"
+  },
+  {
+   "id": "g:eng-dosing-1",
+   "kind": "grants",
+   "from": "svc:eng-station",
+   "to": "plc:dosing-1",
+   "scheme": "ics",
+   "permissions": [
+    "program"
+   ],
+   "ref": "r:eng-dosing"
+  },
+  {
+   "id": "g:eng-sis",
+   "kind": "grants",
+   "from": "svc:eng-station",
+   "to": "plc:sis",
+   "scheme": "ics",
+   "permissions": [
+    "program"
+   ],
+   "ref": "r:eng-sis"
+  },
+  {
+   "id": "m:noor-eng",
+   "kind": "memberOf",
+   "from": "user:noor",
+   "to": "grp:engineers"
+  },
+  {
+   "id": "g:eng-wks",
+   "kind": "grants",
+   "from": "grp:engineers",
+   "to": "wks:eng",
+   "scheme": "windows-file",
+   "permissions": [
+    "FullControl"
+   ],
+   "basis": "local administrators"
+  },
+  {
+   "id": "g:eng-historian",
+   "kind": "grants",
+   "from": "grp:engineers",
+   "to": "srv:historian",
+   "scheme": "sudoers",
+   "permissions": [
+    "NOPASSWD: ALL"
+   ]
+  },
+  {
+   "id": "g:noor-approve",
+   "kind": "grants",
+   "from": "user:noor",
+   "to": "moc:safety",
+   "scheme": "ics",
+   "permissions": [
+    "approve"
+   ]
+  },
+  {
+   "id": "g:noor-sis",
+   "kind": "grants",
+   "from": "user:noor",
+   "to": "plc:sis",
+   "scheme": "ics",
+   "permissions": [
+    "program"
+   ],
+   "conditions": [
+    {
+     "kind": "device",
+     "value": "key switch in program position"
+    }
+   ]
+  },
+  {
+   "id": "h:mei-pin",
+   "kind": "holds",
+   "from": "user:mei",
+   "to": "cred:hmi-pin"
+  },
+  {
+   "id": "h:taro-pin",
+   "kind": "holds",
+   "from": "user:taro",
+   "to": "cred:hmi-pin"
+  },
+  {
+   "id": "h:noor-pin",
+   "kind": "holds",
+   "from": "user:noor",
+   "to": "cred:hmi-pin"
+  },
+  {
+   "id": "t:pin-hmi",
+   "kind": "authenticatesAs",
+   "from": "cred:hmi-pin",
+   "to": "acct:hmi"
+  },
+  {
+   "id": "g:hmi-console",
+   "kind": "grants",
+   "from": "acct:hmi",
+   "to": "hmi:1",
+   "scheme": "ics",
+   "permissions": [
+    "operate"
+   ]
+  },
+  {
+   "id": "g:hmi-intake-1",
+   "kind": "grants",
+   "from": "acct:hmi",
+   "to": "plc:intake-1",
+   "scheme": "ics",
+   "permissions": [
+    "operate"
+   ]
+  },
+  {
+   "id": "g:hmi-dosing-1",
+   "kind": "grants",
+   "from": "acct:hmi",
+   "to": "plc:dosing-1",
+   "scheme": "ics",
+   "permissions": [
+    "operate"
+   ]
+  },
+  {
+   "id": "g:hmi-sis-view",
+   "kind": "grants",
+   "from": "acct:hmi",
+   "to": "plc:sis",
+   "scheme": "ics",
+   "permissions": [
+    "view"
+   ]
+  },
+  {
+   "id": "g:pavel-fw",
+   "kind": "grants",
+   "from": "user:pavel",
+   "to": "fw:otdmz",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "id": "g:pavel-gw",
+   "kind": "grants",
+   "from": "user:pavel",
+   "to": "gw:remote",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "id": "g:historian-file",
+   "kind": "grants",
+   "from": "acct:hmi",
+   "to": "srv:historian",
+   "scheme": "posix-mode",
+   "permissions": [
+    "r"
+   ]
+  },
+  {
+   "id": "o:noor-engstation",
+   "kind": "owns",
+   "from": "user:noor",
+   "to": "svc:eng-station"
+  },
+  {
+   "id": "o:noor-hmiacct",
+   "kind": "owns",
+   "from": "user:noor",
+   "to": "acct:hmi"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "ext:tech-a",
+   "attribute": "exists",
+   "value": true,
+   "feed": "contract",
+   "observedAt": "2026-12-01T10:00:00Z",
+   "evidence": {
+    "ref": "contract://ext:tech-a",
+    "locator": "record",
+    "collectedAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-a",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://ext:tech-a",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-b",
+   "attribute": "exists",
+   "value": true,
+   "feed": "contract",
+   "observedAt": "2026-12-01T10:00:00Z",
+   "evidence": {
+    "ref": "contract://ext:tech-b",
+    "locator": "record",
+    "collectedAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-b",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://ext:tech-b",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://acct:vendor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:vendor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://cred:vendor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:mei",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://user:mei",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:taro",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://user:taro",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:noor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://user:noor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:noor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://user:noor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:pavel",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://user:pavel",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "grp:engineers",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://grp:engineers",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "acct:hmi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://acct:hmi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:hmi-pin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://cred:hmi-pin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "svc:eng-station",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://svc:eng-station",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://gw:remote",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "gw:remote",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "fw-config://gw:remote",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "fw:otdmz",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "fw-config://fw:otdmz",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://wks:eng",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "wks:eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://wks:eng",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "hmi:1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://hmi:1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "srv:historian",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://srv:historian",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "plc:intake-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://plc:intake-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "plc:dosing-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://plc:dosing-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "plc:sis",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://plc:sis",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "moc:safety",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://moc:safety",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:techa-vendor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "contract",
+   "observedAt": "2026-12-01T10:00:00Z",
+   "evidence": {
+    "ref": "contract://h:techa-vendor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "subject": "h:techb-vendor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "contract",
+   "observedAt": "2026-12-01T10:00:00Z",
+   "evidence": {
+    "ref": "contract://h:techb-vendor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "subject": "t:vendor",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://t:vendor",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:vendor-gw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://g:vendor-gw",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:vendor-gw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "contract",
+   "observedAt": "2026-12-01T10:00:00Z",
+   "evidence": {
+    "ref": "contract://g:vendor-gw",
+    "locator": "record",
+    "collectedAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "subject": "g:vendor-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://g:vendor-eng",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "r:eng-station",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://r:eng-station",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:eng-intake-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:eng-intake-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:eng-dosing-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:eng-dosing-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:eng-sis",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:eng-sis",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "m:noor-eng",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://m:noor-eng",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:eng-wks",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://g:eng-wks",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:eng-historian",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://g:eng-historian",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:noor-approve",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://g:noor-approve",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:noor-sis",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:noor-sis",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:mei-pin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://h:mei-pin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:taro-pin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://h:taro-pin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "h:noor-pin",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://h:noor-pin",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "t:pin-hmi",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://t:pin-hmi",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:hmi-console",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://g:hmi-console",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:hmi-intake-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:hmi-intake-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:hmi-dosing-1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:hmi-dosing-1",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:hmi-sis-view",
+   "attribute": "exists",
+   "value": true,
+   "feed": "plc-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "plc-config://g:hmi-sis-view",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:pavel-fw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "fw-config",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "fw-config://g:pavel-fw",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:pavel-gw",
+   "attribute": "exists",
+   "value": true,
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://g:pavel-gw",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:historian-file",
+   "attribute": "exists",
+   "value": true,
+   "feed": "os-accounts",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "os-accounts://g:historian-file",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:noor-engstation",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://o:noor-engstation",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:noor-hmiacct",
+   "attribute": "exists",
+   "value": true,
+   "feed": "register",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "register://o:noor-hmiacct",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:pavel",
+   "attribute": "mfa",
+   "value": "none",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://user:pavel",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-a",
+   "attribute": "mfa",
+   "value": "none",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://ext:tech-a",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:noor",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://user:noor",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-b",
+   "attribute": "status",
+   "value": "active",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://ext:tech-b",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-b",
+   "attribute": "status",
+   "value": "offboarded",
+   "feed": "contract",
+   "observedAt": "2026-09-09T04:00:00Z",
+   "evidence": {
+    "ref": "contract://ext:tech-b",
+    "locator": "field:status",
+    "collectedAt": "2026-09-09T04:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-a",
+   "attribute": "status",
+   "value": "active",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://ext:tech-a",
+    "locator": "field:status",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "ext:tech-a",
+   "attribute": "status",
+   "value": "active",
+   "feed": "contract",
+   "observedAt": "2026-09-09T04:00:00Z",
+   "evidence": {
+    "ref": "contract://ext:tech-a",
+    "locator": "field:status",
+    "collectedAt": "2026-09-09T04:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:vendor",
+   "attribute": "rotatedAt",
+   "value": "2024-02-05T12:00:00Z",
+   "feed": "remote-gw",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "remote-gw://cred:vendor",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "cred:hmi-pin",
+   "attribute": "rotatedAt",
+   "value": "2024-06-14T12:00:00Z",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://cred:hmi-pin",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "g:vendor-eng",
+   "attribute": "lastUsed",
+   "value": "2026-11-30T06:00:00Z",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "historian://g:vendor-eng",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:vendor-eng",
+   "attribute": "exists",
+   "value": false,
+   "feed": "contract",
+   "observedAt": "2026-09-09T04:00:00Z",
+   "evidence": {
+    "ref": "contract://contract/schedule-b",
+    "locator": "record",
+    "collectedAt": "2026-09-09T04:00:00Z"
+   }
+  },
+  {
+   "subject": "g:pavel-fw",
+   "attribute": "lastUsed",
+   "value": "2026-03-16T12:00:00Z",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "historian://g:pavel-fw",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:mei",
+   "attribute": "provisioning",
+   "value": "manual",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://user:mei",
+    "locator": "field:provisioning",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "user:taro",
+   "attribute": "provisioning",
+   "value": "manual",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://user:taro",
+    "locator": "field:provisioning",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "user:noor",
+   "attribute": "provisioning",
+   "value": "manual",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://user:noor",
+    "locator": "field:provisioning",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "user:pavel",
+   "attribute": "provisioning",
+   "value": "manual",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://user:pavel",
+    "locator": "field:provisioning",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "g:pavel-gw",
+   "attribute": "reviewedAt",
+   "value": "2025-10-27T12:00:00Z",
+   "feed": "register",
+   "observedAt": "2026-06-17T20:00:00Z",
+   "evidence": {
+    "ref": "register://g:pavel-gw",
+    "locator": "field:reviewedAt",
+    "collectedAt": "2026-06-17T20:00:00Z"
+   }
+  },
+  {
+   "subject": "acct:vendor",
+   "attribute": "lastAuth",
+   "value": "2026-11-30T06:00:00Z",
+   "feed": "historian",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "historian://acct:vendor",
+    "locator": "field:lastAuth",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  }
+ ],
+ "adjudications": [],
+ "duties": [
+  {
+   "id": "d:safety-change",
+   "name": "Change safety logic and approve the change",
+   "a": [
+    {
+     "to": "plc:sis",
+     "action": "admin"
+    }
+   ],
+   "b": [
+    {
+     "to": "moc:safety",
+     "action": "approve"
+    }
+   ]
+  }
+ ],
+ "schemes": [
+  {
+   "id": "ics",
+   "name": "Industrial control access levels",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "level",
+   "rules": [
+    {
+     "match": "view",
+     "actions": [
+      "read"
+     ]
+    },
+    {
+     "match": "operate",
+     "actions": [
+      "read",
+      "execute"
+     ]
+    },
+    {
+     "match": "program",
+     "actions": [
+      "admin"
+     ],
+     "hazard": "changeLogic"
+    },
+    {
+     "match": "bypass",
+     "actions": [
+      "admin"
+     ],
+     "hazard": "bypassSafety"
+    },
+    {
+     "match": "approve",
+     "actions": [
+      "approve"
+     ]
+    }
+   ],
+   "sets": []
+  }
+ ]
+}

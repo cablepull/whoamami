@@ -1,0 +1,111 @@
+{
+ "id": "github",
+ "name": "GitHub repository roles",
+ "vendor": "GitHub",
+ "models": [
+  "RBAC"
+ ],
+ "grammar": "role or permission name",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Repository roles for an organization",
+   "url": "https://docs.github.com/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+  }
+ ],
+ "verified": "Role names and their order from least to most access taken from the documentation source. A Moderate role appears there behind a version flag and is left out.",
+ "rules": [
+  {
+   "match": "pull",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "read",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "triage",
+   "actions": [
+    "read",
+    "triage"
+   ]
+  },
+  {
+   "match": "push",
+   "actions": [
+    "read",
+    "write"
+   ]
+  },
+  {
+   "match": "write",
+   "actions": [
+    "read",
+    "write"
+   ]
+  },
+  {
+   "match": "maintain",
+   "actions": [
+    "read",
+    "write",
+    "maintain"
+   ]
+  },
+  {
+   "match": "admin",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "owner",
+   "actions": [
+    "admin"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "Read",
+   "permissions": [
+    "read"
+   ]
+  },
+  {
+   "name": "Triage",
+   "permissions": [
+    "triage"
+   ]
+  },
+  {
+   "name": "Write",
+   "permissions": [
+    "write"
+   ]
+  },
+  {
+   "name": "Maintain",
+   "permissions": [
+    "maintain"
+   ]
+  },
+  {
+   "name": "Admin",
+   "permissions": [
+    "admin"
+   ]
+  },
+  {
+   "name": "Organization owner",
+   "permissions": [
+    "owner"
+   ],
+   "note": "Admin access to every repository the organization owns."
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "id": "yandex-cloud",
+ "name": "Yandex Cloud IAM roles",
+ "vendor": "Yandex Cloud",
+ "models": [
+  "RBAC"
+ ],
+ "grammar": "service.resource.role, or a primitive role",
+ "caseInsensitive": false,
+ "reference": [
+  {
+   "title": "Yandex Cloud documentation source, role definitions",
+   "url": "https://github.com/yandex-cloud/docs/tree/master/en/_roles"
+  }
+ ],
+ "verified": "Every role named below was checked to exist among the 728 role definitions in the documentation source; the suffix rules were scored against all of them. See ontology/VERIFICATION.md.",
+ "rules": [
+  {
+   "match": "resource-manager.clouds.owner",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organization-manager.organizations.owner",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam.serviceAccounts.tokenCreator",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "iam.serviceAccounts.user",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "iam.workloadIdentityFederations.user",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "iam.serviceAccounts.accessKeyAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam.serviceAccounts.apiKeyAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam.serviceAccounts.authorizedKeyAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam.serviceAccounts.keyAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam.serviceAccounts.ephemeralAccessKeyAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "createCredential"
+  },
+  {
+   "match": "iam.serviceAccounts.federatedCredentialEditor",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam.workloadIdentityFederations.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "iam.workloadIdentityFederations.editor",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.federations.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.federations.editor",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.federations.userAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.samlApplications.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.oauthApplications.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.userpools.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "organization-manager.groups.memberAdmin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organization-manager.groups.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "iam.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "organization-manager.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "resource-manager.admin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "lockbox.payloadViewer",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "kms.keys.decrypter",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "kms.keys.encrypterDecrypter",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "kms.asymmetricEncryptionKeys.decrypter",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "compute.osAdminLogin",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "compute.osLogin",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "k8s.cluster-api.cluster-admin",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "admin",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "*.admin",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "*.owner",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "*.*Admin",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "editor",
+   "actions": [
+    "read",
+    "write",
+    "delete"
+   ]
+  },
+  {
+   "match": "*.editor",
+   "actions": [
+    "read",
+    "write",
+    "delete"
+   ]
+  },
+  {
+   "match": "viewer",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "auditor",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.viewer",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.auditor",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.reader",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.*Viewer",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.visitor",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "*.user",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "*.member",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "*.connector",
+   "actions": [
+    "use"
+   ]
+  },
+  {
+   "match": "*.writer",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "*.uploader",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "*.pusher",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "*.creator",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "*.configurer",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "*.invoker",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*.executor",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*.worker",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*.puller",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "*",
+   "actions": [
+    "write"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "admin",
+   "permissions": [
+    "admin"
+   ],
+   "hazards": [
+    "managePermissions"
+   ],
+   "note": "Primitive role: can assign roles."
+  },
+  {
+   "name": "editor",
+   "permissions": [
+    "editor"
+   ],
+   "note": "Primitive role."
+  },
+  {
+   "name": "viewer",
+   "permissions": [
+    "viewer"
+   ],
+   "note": "Primitive role: reads service data."
+  },
+  {
+   "name": "auditor",
+   "permissions": [
+    "auditor"
+   ],
+   "note": "Primitive role: configuration and metadata only."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "posix-mode",
+ "name": "POSIX file modes",
+ "vendor": "",
+ "models": [
+  "DAC"
+ ],
+ "grammar": "r, w, x in any combination; setuid, setgid, sticky, owner",
+ "caseInsensitive": false,
+ "reference": [
+  {
+   "title": "chmod(2)",
+   "url": "https://man7.org/linux/man-pages/man2/chmod.2.html"
+  }
+ ],
+ "verified": "Standard mode bits; stable.",
+ "rules": [
+  {
+   "match": "r",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "w",
+   "actions": [
+    "write"
+   ]
+  },
+  {
+   "match": "x",
+   "actions": [
+    "execute"
+   ]
+  },
+  {
+   "match": "rw",
+   "actions": [
+    "read",
+    "write"
+   ]
+  },
+  {
+   "match": "rx",
+   "actions": [
+    "read",
+    "execute"
+   ]
+  },
+  {
+   "match": "wx",
+   "actions": [
+    "write",
+    "execute"
+   ]
+  },
+  {
+   "match": "rwx",
+   "actions": [
+    "read",
+    "write",
+    "execute"
+   ]
+  },
+  {
+   "match": "owner",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions",
+   "note": "The owner can change the mode."
+  },
+  {
+   "match": "setuid",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity",
+   "note": "Runs as the file owner."
+  },
+  {
+   "match": "setgid",
+   "actions": [
+    "use"
+   ],
+   "hazard": "assumeIdentity"
+  },
+  {
+   "match": "sticky",
+   "actions": []
+  },
+  {
+   "match": "root",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "uid:0",
+   "actions": [
+    "admin"
+   ]
+  }
+ ],
+ "sets": []
+}

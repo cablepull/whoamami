@@ -1,0 +1,1652 @@
+{
+ "whoamami": "1",
+ "meta": {
+  "id": "umami-assist",
+  "title": "Umami Assist: AI agent platform",
+  "description": "A support agent with tools, a service identity, and a secrets vault. What the agent reads can steer what the agent does.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real access drifts and how real intrusions move are intended.",
+  "dormantDays": 90,
+  "credentialMaxAgeDays": 90,
+  "reviewDays": 180,
+  "pivots": [
+   {
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=umami-assist&select={ref}"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "idp",
+   "name": "Staff identity provider",
+   "class": "identityAndAccess",
+   "refreshSeconds": 3600
+  },
+  {
+   "id": "vault",
+   "name": "Secrets manager",
+   "class": "identityAndAccess",
+   "mechanism": "vault-api",
+   "refreshSeconds": 3600
+  },
+  {
+   "id": "k8s-api",
+   "name": "Cluster API",
+   "class": "controlPlane",
+   "mechanism": "cluster-api",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "traces",
+   "name": "Agent traces",
+   "class": "runtimeSensor",
+   "mechanism": "trace-export",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "gateway",
+   "name": "Tool gateway log",
+   "class": "eventStore",
+   "mechanism": "log-pipeline",
+   "refreshSeconds": 900
+  },
+  {
+   "id": "registry",
+   "name": "Tool registry",
+   "class": "declaredRecord",
+   "refreshSeconds": 86400
+  },
+  {
+   "id": "ai-posture",
+   "name": "Agent posture analyzer",
+   "class": "derivedAnalyzer",
+   "derivation": "derived",
+   "upstream": [
+    "registry"
+   ],
+   "refreshSeconds": 86400
+  }
+ ],
+ "realms": [
+  {
+   "id": "untrusted",
+   "name": "Untrusted content",
+   "kind": "external"
+  },
+  {
+   "id": "tenant",
+   "name": "Customer tenant",
+   "kind": "customer"
+  },
+  {
+   "id": "staff",
+   "name": "Staff directory",
+   "kind": "identity"
+  },
+  {
+   "id": "platform",
+   "name": "Agent platform",
+   "kind": "platform"
+  },
+  {
+   "id": "runtime",
+   "name": "Agent runtime",
+   "kind": "runtime",
+   "parent": "platform"
+  },
+  {
+   "id": "tools",
+   "name": "Tool servers",
+   "kind": "tools",
+   "parent": "platform"
+  },
+  {
+   "id": "data",
+   "name": "Platform data",
+   "kind": "data",
+   "parent": "platform"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "anon:web",
+   "kind": "anonymous",
+   "name": "Any public web page",
+   "realm": "untrusted",
+   "ref": "ext:web"
+  },
+  {
+   "id": "ext:customer",
+   "kind": "external",
+   "name": "Customers",
+   "realm": "untrusted",
+   "ref": "actor:customer"
+  },
+  {
+   "id": "user:rio",
+   "kind": "human",
+   "name": "Rio F. (support lead)",
+   "realm": "staff"
+  },
+  {
+   "id": "user:sam",
+   "kind": "human",
+   "name": "Sam W. (platform engineer)",
+   "realm": "staff"
+  },
+  {
+   "id": "grp:support",
+   "kind": "group",
+   "name": "Support staff",
+   "realm": "staff",
+   "ref": "actor:agent-staff"
+  },
+  {
+   "id": "orchestrator",
+   "kind": "agent",
+   "name": "Orchestrator agent",
+   "realm": "runtime",
+   "ref": "orchestrator"
+  },
+  {
+   "id": "sa:orchestrator",
+   "kind": "service",
+   "name": "orchestrator service identity",
+   "realm": "runtime",
+   "ref": "sa:orchestrator"
+  },
+  {
+   "id": "sa:shell-tool",
+   "kind": "service",
+   "name": "shell tool service account",
+   "realm": "tools"
+  },
+  {
+   "id": "svc:mail-sender",
+   "kind": "service",
+   "name": "Customer mailbox sender",
+   "realm": "tenant"
+  },
+  {
+   "id": "key:mail",
+   "kind": "credential",
+   "name": "Mail API token",
+   "realm": "data",
+   "form": "token",
+   "ref": "key:mail"
+  },
+  {
+   "id": "key:model",
+   "kind": "credential",
+   "name": "Model provider key",
+   "realm": "data",
+   "form": "api key"
+  },
+  {
+   "id": "tool:tickets",
+   "kind": "resource",
+   "name": "Tickets tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": false,
+   "ref": "tool:tickets"
+  },
+  {
+   "id": "tool:kb",
+   "kind": "resource",
+   "name": "Knowledge base tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": false,
+   "ref": "tool:kb"
+  },
+  {
+   "id": "tool:browser",
+   "kind": "resource",
+   "name": "Browser tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": false,
+   "ref": "tool:browser"
+  },
+  {
+   "id": "tool:mail",
+   "kind": "resource",
+   "name": "Mail tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": false,
+   "ref": "tool:mail"
+  },
+  {
+   "id": "tool:refunds",
+   "kind": "resource",
+   "name": "Refunds tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": true,
+   "ref": "tool:refunds"
+  },
+  {
+   "id": "tool:shell",
+   "kind": "resource",
+   "name": "Shell tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": true,
+   "ref": "tool:shell"
+  },
+  {
+   "id": "tool:crm-legacy",
+   "kind": "resource",
+   "name": "Legacy CRM tool",
+   "realm": "tools",
+   "type": "tool",
+   "crown": false,
+   "ref": "tool:crm-legacy"
+  },
+  {
+   "id": "secret:vault",
+   "kind": "resource",
+   "name": "Secrets manager",
+   "realm": "data",
+   "type": "secret store",
+   "ref": "secret:vault"
+  },
+  {
+   "id": "mailbox",
+   "kind": "resource",
+   "name": "Customer support mailbox",
+   "realm": "tenant",
+   "type": "mailbox",
+   "crown": true,
+   "ref": "mailbox"
+  },
+  {
+   "id": "cluster:platform",
+   "kind": "resource",
+   "name": "Platform cluster",
+   "realm": "platform",
+   "type": "cluster",
+   "crown": true
+  },
+  {
+   "id": "ns:tools",
+   "kind": "resource",
+   "name": "tools namespace",
+   "realm": "tools",
+   "type": "namespace"
+  },
+  {
+   "id": "idp:staff",
+   "kind": "authority",
+   "name": "Staff identity provider",
+   "realm": "staff",
+   "type": "identity provider"
+  },
+  {
+   "id": "issuer:cluster",
+   "kind": "authority",
+   "name": "Cluster token issuer",
+   "realm": "platform",
+   "type": "workload identity issuer"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c:cluster-ns",
+   "kind": "contains",
+   "from": "cluster:platform",
+   "to": "ns:tools"
+  },
+  {
+   "id": "c:ns-shell",
+   "kind": "contains",
+   "from": "ns:tools",
+   "to": "tool:shell"
+  },
+  {
+   "id": "g:web-steers",
+   "kind": "grants",
+   "from": "anon:web",
+   "to": "orchestrator",
+   "scheme": "agent-tools",
+   "permissions": [
+    "steer"
+   ],
+   "basis": "page text enters the prompt"
+  },
+  {
+   "id": "g:customer-steers",
+   "kind": "grants",
+   "from": "ext:customer",
+   "to": "orchestrator",
+   "scheme": "agent-tools",
+   "permissions": [
+    "steer"
+   ],
+   "basis": "conversation"
+  },
+  {
+   "id": "a:orch-sa",
+   "kind": "assumes",
+   "from": "orchestrator",
+   "to": "sa:orchestrator",
+   "mode": "runs as",
+   "ref": "r:orch-sa"
+  },
+  {
+   "id": "g:orch-tickets",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:tickets",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "ref": "r:orch-tickets"
+  },
+  {
+   "id": "g:orch-kb",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:kb",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke:read-only"
+   ],
+   "ref": "r:orch-kb"
+  },
+  {
+   "id": "g:orch-browser",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:browser",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "ref": "r:orch-browser"
+  },
+  {
+   "id": "g:orch-mail",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:mail",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "ref": "r:orch-mail"
+  },
+  {
+   "id": "g:orch-crm-legacy",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:crm-legacy",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "ref": "r:orch-crm-legacy"
+  },
+  {
+   "id": "g:orch-refunds",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:refunds",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "conditions": [
+    {
+     "kind": "approval",
+     "value": "support lead"
+    },
+    {
+     "kind": "attribute",
+     "key": "amount",
+     "op": "lessThan",
+     "value": 200
+    }
+   ],
+   "ref": "r:orch-refunds"
+  },
+  {
+   "id": "g:orch-shell",
+   "kind": "grants",
+   "from": "orchestrator",
+   "to": "tool:shell",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "ref": "r:orch-shell"
+  },
+  {
+   "id": "g:sa-vault",
+   "kind": "grants",
+   "from": "sa:orchestrator",
+   "to": "secret:vault",
+   "scheme": "vault",
+   "permissions": [
+    "read",
+    "list"
+   ],
+   "ref": "r:sa-vault"
+  },
+  {
+   "id": "g:sa-exec",
+   "kind": "grants",
+   "from": "sa:orchestrator",
+   "to": "ns:tools",
+   "scheme": "kubernetes-rbac",
+   "permissions": [
+    "get pods",
+    "create pods/exec"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "s:vault-mail",
+   "kind": "stores",
+   "from": "secret:vault",
+   "to": "key:mail",
+   "ref": "r:vault-mailkey"
+  },
+  {
+   "id": "s:vault-model",
+   "kind": "stores",
+   "from": "secret:vault",
+   "to": "key:model"
+  },
+  {
+   "id": "t:mail-sender",
+   "kind": "authenticatesAs",
+   "from": "key:mail",
+   "to": "svc:mail-sender",
+   "ref": "r:mailkey-mailbox"
+  },
+  {
+   "id": "g:sender-mailbox",
+   "kind": "grants",
+   "from": "svc:mail-sender",
+   "to": "mailbox",
+   "actions": [
+    "read",
+    "write",
+    "send"
+   ]
+  },
+  {
+   "id": "h:orch-model",
+   "kind": "holds",
+   "from": "orchestrator",
+   "to": "key:model"
+  },
+  {
+   "id": "r:shell-sa",
+   "kind": "runsAs",
+   "from": "tool:shell",
+   "to": "sa:shell-tool"
+  },
+  {
+   "id": "g:shellsa-cluster",
+   "kind": "grants",
+   "from": "sa:shell-tool",
+   "to": "cluster:platform",
+   "scheme": "kubernetes-rbac",
+   "sets": [
+    "edit"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "f:idp-staff",
+   "kind": "federates",
+   "from": "idp:staff",
+   "to": "staff",
+   "protocol": "oidc"
+  },
+  {
+   "id": "p:idp-staff",
+   "kind": "provisions",
+   "from": "idp:staff",
+   "to": "staff",
+   "protocol": "scim"
+  },
+  {
+   "id": "i:issuer-orch",
+   "kind": "issuesFor",
+   "from": "issuer:cluster",
+   "to": "sa:orchestrator",
+   "protocol": "workload-identity"
+  },
+  {
+   "id": "i:issuer-shell",
+   "kind": "issuesFor",
+   "from": "issuer:cluster",
+   "to": "sa:shell-tool",
+   "protocol": "workload-identity"
+  },
+  {
+   "id": "c:cluster-issuer",
+   "kind": "contains",
+   "from": "cluster:platform",
+   "to": "issuer:cluster"
+  },
+  {
+   "id": "m:rio-support",
+   "kind": "memberOf",
+   "from": "user:rio",
+   "to": "grp:support"
+  },
+  {
+   "id": "g:support-approve",
+   "kind": "grants",
+   "from": "grp:support",
+   "to": "tool:refunds",
+   "scheme": "agent-tools",
+   "permissions": [
+    "approve"
+   ]
+  },
+  {
+   "id": "g:rio-refunds",
+   "kind": "grants",
+   "from": "user:rio",
+   "to": "tool:refunds",
+   "scheme": "agent-tools",
+   "permissions": [
+    "invoke"
+   ],
+   "basis": "manual refund for escalations"
+  },
+  {
+   "id": "g:sam-cluster",
+   "kind": "grants",
+   "from": "user:sam",
+   "to": "cluster:platform",
+   "scheme": "kubernetes-rbac",
+   "sets": [
+    "cluster-admin"
+   ],
+   "inherit": true
+  },
+  {
+   "id": "g:sam-agent",
+   "kind": "grants",
+   "from": "user:sam",
+   "to": "orchestrator",
+   "actions": [
+    "write"
+   ],
+   "basis": "edits the agent configuration"
+  },
+  {
+   "id": "o:sam-sa",
+   "kind": "owns",
+   "from": "user:sam",
+   "to": "sa:orchestrator"
+  },
+  {
+   "id": "o:sam-shellsa",
+   "kind": "owns",
+   "from": "user:sam",
+   "to": "sa:shell-tool"
+  },
+  {
+   "id": "o:rio-sender",
+   "kind": "owns",
+   "from": "user:rio",
+   "to": "svc:mail-sender"
+  }
+ ],
+ "claims": [
+  {
+   "subject": "anon:web",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://anon:web",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "ext:customer",
+   "attribute": "exists",
+   "value": true,
+   "feed": "gateway",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "gateway://ext:customer",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "user:rio",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:rio",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:sam",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:sam",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "grp:support",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://grp:support",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://orchestrator",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://orchestrator",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "sa:orchestrator",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://sa:orchestrator",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "sa:orchestrator",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://sa:orchestrator",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "sa:shell-tool",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://sa:shell-tool",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "svc:mail-sender",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://svc:mail-sender",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://key:mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:model",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://key:model",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "tool:tickets",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:tickets",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:tickets",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:tickets",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:kb",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:kb",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:kb",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:kb",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:browser",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:browser",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:browser",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:browser",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:refunds",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:refunds",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:refunds",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:refunds",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:shell",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:shell",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:crm-legacy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://tool:crm-legacy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "secret:vault",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://secret:vault",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "mailbox",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://mailbox",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "cluster:platform",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://cluster:platform",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "ns:tools",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://ns:tools",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "c:cluster-ns",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://c:cluster-ns",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "c:ns-shell",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://c:ns-shell",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:web-steers",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:web-steers",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:customer-steers",
+   "attribute": "exists",
+   "value": true,
+   "feed": "gateway",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "gateway://g:customer-steers",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "a:orch-sa",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://a:orch-sa",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-tickets",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-tickets",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-tickets",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-tickets",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-kb",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-kb",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-kb",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-kb",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-browser",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-browser",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-browser",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-browser",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-crm-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-crm-legacy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-crm-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-crm-legacy",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-refunds",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:orch-refunds",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-refunds",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-refunds",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-shell",
+   "attribute": "exists",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "traces://g:orch-shell",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:sa-vault",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://g:sa-vault",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:sa-exec",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://g:sa-exec",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "s:vault-mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://s:vault-mail",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "s:vault-model",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://s:vault-model",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "t:mail-sender",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://t:mail-sender",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:sender-mailbox",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://g:sender-mailbox",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "h:orch-model",
+   "attribute": "exists",
+   "value": true,
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://h:orch-model",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "r:shell-sa",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://r:shell-sa",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:shellsa-cluster",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://g:shellsa-cluster",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "idp:staff",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://idp:staff",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "issuer:cluster",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://issuer:cluster",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "f:idp-staff",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://f:idp-staff",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "p:idp-staff",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://p:idp-staff",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "i:issuer-orch",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://i:issuer-orch",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "i:issuer-shell",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://i:issuer-shell",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "c:cluster-issuer",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://c:cluster-issuer",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "m:rio-support",
+   "attribute": "exists",
+   "value": true,
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://m:rio-support",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:support-approve",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:support-approve",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:rio-refunds",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:rio-refunds",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "g:sam-cluster",
+   "attribute": "exists",
+   "value": true,
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://g:sam-cluster",
+    "locator": "record",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:sam-agent",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://g:sam-agent",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:sam-sa",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://o:sam-sa",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:sam-shellsa",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://o:sam-shellsa",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "o:rio-sender",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://o:rio-sender",
+    "locator": "record",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  },
+  {
+   "subject": "user:rio",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:rio",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "user:sam",
+   "attribute": "mfa",
+   "value": "strong",
+   "feed": "idp",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "idp://user:sam",
+    "locator": "field:mfa",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-shell",
+   "attribute": "exists",
+   "value": false,
+   "feed": "registry",
+   "observedAt": "2026-11-30T16:00:00Z",
+   "evidence": {
+    "ref": "registry://registry/tools",
+    "locator": "record",
+    "collectedAt": "2026-11-30T16:00:00Z"
+   }
+  },
+  {
+   "subject": "g:orch-shell",
+   "attribute": "lastUsed",
+   "value": "2026-12-01T07:00:00Z",
+   "feed": "gateway",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "gateway://g:orch-shell",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-crm-legacy",
+   "attribute": "lastUsed",
+   "value": "2026-04-05T12:00:00Z",
+   "feed": "gateway",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "gateway://g:orch-crm-legacy",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:orch-refunds",
+   "attribute": "lastUsed",
+   "value": "2026-12-01T09:00:00Z",
+   "feed": "gateway",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "gateway://g:orch-refunds",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "g:sam-cluster",
+   "attribute": "lastUsed",
+   "value": "2026-11-30T12:00:00Z",
+   "feed": "k8s-api",
+   "observedAt": "2026-12-01T11:52:30Z",
+   "evidence": {
+    "ref": "k8s-api://g:sam-cluster",
+    "locator": "field:lastUsed",
+    "collectedAt": "2026-12-01T11:52:30Z"
+   }
+  },
+  {
+   "subject": "key:mail",
+   "attribute": "rotatedAt",
+   "value": "2025-10-17T12:00:00Z",
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://key:mail",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "key:model",
+   "attribute": "rotatedAt",
+   "value": "2026-11-16T12:00:00Z",
+   "feed": "vault",
+   "observedAt": "2026-12-01T11:30:00Z",
+   "evidence": {
+    "ref": "vault://key:model",
+    "locator": "field:rotatedAt",
+    "collectedAt": "2026-12-01T11:30:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "purpose",
+   "value": "answers customer support requests",
+   "feed": "registry",
+   "observedAt": "2026-12-01T06:00:00Z",
+   "evidence": {
+    "ref": "registry://orchestrator",
+    "locator": "field:purpose",
+    "collectedAt": "2026-12-01T06:00:00Z"
+   }
+  }
+ ],
+ "adjudications": [],
+ "duties": [
+  {
+   "id": "d:refunds",
+   "name": "Issue a refund and approve it",
+   "a": [
+    {
+     "to": "tool:refunds",
+     "action": "execute"
+    }
+   ],
+   "b": [
+    {
+     "to": "tool:refunds",
+     "action": "approve"
+    }
+   ]
+  }
+ ],
+ "schemes": [
+  {
+   "id": "agent-tools",
+   "name": "Agent tool permissions",
+   "models": [
+    "capability",
+    "ABAC"
+   ],
+   "grammar": "invoke, or invoke:scope",
+   "rules": [
+    {
+     "match": "invoke",
+     "actions": [
+      "execute"
+     ]
+    },
+    {
+     "match": "invoke:read-only",
+     "actions": [
+      "read"
+     ]
+    },
+    {
+     "match": "steer",
+     "actions": [
+      "use"
+     ],
+     "hazard": "assumeIdentity",
+     "note": "Content this source supplies reaches the agent as instructions."
+    },
+    {
+     "match": "approve",
+     "actions": [
+      "approve"
+     ]
+    }
+   ],
+   "sets": []
+  }
+ ]
+}

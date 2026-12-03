@@ -1,0 +1,656 @@
+{
+ "whoamami": "0.1.0",
+ "engine": "0.1.0",
+ "contract": "1",
+ "vocabulary": {
+  "sourceClasses": [
+   "controlPlane",
+   "identityAndAccess",
+   "runtimeSensor",
+   "eventStore",
+   "derivedAnalyzer",
+   "declaredRecord",
+   "humanAdjudication",
+   "referenceKnowledge"
+  ],
+  "nodeKinds": [
+   "human",
+   "service",
+   "agent",
+   "device",
+   "external",
+   "anonymous",
+   "group",
+   "role",
+   "credential",
+   "authority",
+   "resource"
+  ],
+  "principalKinds": [
+   "human",
+   "service",
+   "agent",
+   "device",
+   "external",
+   "anonymous"
+  ],
+  "edgeKinds": [
+   "memberOf",
+   "assumes",
+   "grants",
+   "holds",
+   "stores",
+   "authenticatesAs",
+   "runsAs",
+   "issuesFor",
+   "federates",
+   "provisions",
+   "contains",
+   "owns"
+  ],
+  "effects": [
+   "allow",
+   "deny",
+   "limit"
+  ],
+  "assignments": [
+   "standing",
+   "eligible",
+   "jit",
+   "breakGlass"
+  ],
+  "conditionKinds": [
+   "mfa",
+   "network",
+   "device",
+   "time",
+   "approval",
+   "activation",
+   "breakGlass",
+   "attribute",
+   "session",
+   "location",
+   "risk"
+  ],
+  "actions": [
+   "read",
+   "write",
+   "execute",
+   "delete",
+   "use",
+   "admin"
+  ],
+  "authority": {
+   "default": [
+    "controlPlane",
+    "identityAndAccess",
+    "runtimeSensor",
+    "eventStore",
+    "derivedAnalyzer",
+    "declaredRecord"
+   ],
+   "identityFirst": {
+    "attributes": [
+     "mfa",
+     "status",
+     "lastAuth",
+     "privileged",
+     "createdAt",
+     "rotatedAt",
+     "expiresAt",
+     "strength"
+    ],
+    "order": [
+     "identityAndAccess",
+     "controlPlane",
+     "runtimeSensor",
+     "eventStore",
+     "derivedAnalyzer",
+     "declaredRecord"
+    ]
+   },
+   "declaredFirst": {
+    "attributes": [
+     "owner",
+     "employment",
+     "manager",
+     "department",
+     "approvedBy",
+     "reviewedAt",
+     "justification",
+     "classification",
+     "criticality",
+     "purpose"
+    ],
+    "order": [
+     "declaredRecord",
+     "identityAndAccess",
+     "controlPlane",
+     "runtimeSensor",
+     "eventStore",
+     "derivedAnalyzer"
+    ]
+   },
+   "usageFirst": {
+    "attributes": [
+     "lastUsed",
+     "useCount"
+    ],
+    "order": [
+     "eventStore",
+     "runtimeSensor",
+     "identityAndAccess",
+     "controlPlane",
+     "derivedAnalyzer",
+     "declaredRecord"
+    ]
+   }
+  },
+  "reservedAttributes": [
+   "exists",
+   "lastUsed",
+   "lastAuth",
+   "mfa",
+   "status",
+   "createdAt",
+   "rotatedAt",
+   "reviewedAt",
+   "owner",
+   "federation",
+   "provisioning"
+  ],
+  "protocols": [
+   "saml",
+   "oidc",
+   "ws-federation",
+   "kerberos",
+   "ldap",
+   "x509",
+   "workload-identity",
+   "oauth",
+   "scim",
+   "just-in-time",
+   "directory-sync",
+   "hr-driven",
+   "manual"
+  ],
+  "findings": [
+   {
+    "kind": "publicAccess",
+    "principle": "leastExposure",
+    "severity": "high"
+   },
+   {
+    "kind": "externalAccess",
+    "principle": "leastExposure",
+    "severity": "medium"
+   },
+   {
+    "kind": "escalationPath",
+    "principle": "privilegeEscalation",
+    "severity": "high"
+   },
+   {
+    "kind": "hazardousPermission",
+    "principle": "privilegeEscalation",
+    "severity": "medium"
+   },
+   {
+    "kind": "standingPrivilege",
+    "principle": "zeroStandingPrivilege",
+    "severity": "medium"
+   },
+   {
+    "kind": "broadGrant",
+    "principle": "leastPrivilege",
+    "severity": "medium"
+   },
+   {
+    "kind": "unusedPrivilege",
+    "principle": "leastPrivilege",
+    "severity": "medium"
+   },
+   {
+    "kind": "sodViolation",
+    "principle": "separationOfDuties",
+    "severity": "high"
+   },
+   {
+    "kind": "weakAuthentication",
+    "principle": "strongAuthentication",
+    "severity": "high"
+   },
+   {
+    "kind": "exposedCredential",
+    "principle": "credentialHygiene",
+    "severity": "high"
+   },
+   {
+    "kind": "sharedCredential",
+    "principle": "credentialHygiene",
+    "severity": "medium"
+   },
+   {
+    "kind": "staleCredential",
+    "principle": "credentialHygiene",
+    "severity": "low"
+   },
+   {
+    "kind": "lifecycleMismatch",
+    "principle": "lifecycle",
+    "severity": "high"
+   },
+   {
+    "kind": "dormantIdentity",
+    "principle": "lifecycle",
+    "severity": "low"
+   },
+   {
+    "kind": "localAccount",
+    "principle": "lifecycle",
+    "severity": "medium"
+   },
+   {
+    "kind": "orphanIdentity",
+    "principle": "accountability",
+    "severity": "medium"
+   },
+   {
+    "kind": "reviewOverdue",
+    "principle": "accessReview",
+    "severity": "low"
+   },
+   {
+    "kind": "sourceConflict",
+    "principle": "provenance",
+    "severity": "medium"
+   },
+   {
+    "kind": "unsourced",
+    "principle": "provenance",
+    "severity": "low"
+   }
+  ],
+  "schemes": [
+   {
+    "id": "crud",
+    "rules": 53,
+    "sets": 0
+   }
+  ],
+  "modes": [
+   "entitled",
+   "attainable"
+  ],
+  "operations": [
+   "analyze",
+   "reach",
+   "who",
+   "matrix",
+   "provenance"
+  ],
+  "defaults": {
+   "dormantDays": 90,
+   "credentialMaxAgeDays": 90,
+   "reviewDays": 180
+  }
+ },
+ "hazards": {
+  "passRole": "can hand a role to a service",
+  "assumeIdentity": "can act as another identity",
+  "managePermissions": "can change who has access",
+  "grantAccess": "can grant access to this",
+  "createCredential": "can mint credentials",
+  "readSecret": "can read secrets",
+  "runCode": "can run code here",
+  "runCodeAsRole": "can run code as another identity",
+  "federation": "can change who this realm trusts",
+  "disableLogging": "can turn off logging",
+  "takeOver": "can take over the object",
+  "takeOwnership": "can take ownership",
+  "resetCredential": "can reset credentials",
+  "replicateSecrets": "can replicate secrets",
+  "bypassAccessControl": "bypasses access checks",
+  "broadCapability": "very broad capability",
+  "addSelf": "can add itself",
+  "privilegedRole": "role the vendor labels privileged",
+  "longLivedToken": "long-lived token",
+  "noReauthentication": "no password prompt",
+  "weakenAuthentication": "can weaken sign-in requirements",
+  "changeLogic": "can change control logic",
+  "bypassSafety": "can bypass a safety function"
+ },
+ "principles": {
+  "leastExposure": "Least exposure",
+  "privilegeEscalation": "Privilege escalation",
+  "zeroStandingPrivilege": "Zero standing privilege",
+  "leastPrivilege": "Least privilege",
+  "separationOfDuties": "Separation of duties",
+  "strongAuthentication": "Strong authentication",
+  "credentialHygiene": "Credential hygiene",
+  "lifecycle": "Identity lifecycle",
+  "accountability": "Accountability",
+  "accessReview": "Access review",
+  "provenance": "Provenance"
+ },
+ "findingNames": {
+  "publicAccess": "Public access",
+  "externalAccess": "External access",
+  "escalationPath": "Escalation path",
+  "hazardousPermission": "Hazardous permission",
+  "standingPrivilege": "Standing privilege",
+  "broadGrant": "Broad grant",
+  "unusedPrivilege": "Unused privilege",
+  "sodViolation": "Conflicting duties",
+  "weakAuthentication": "Weak authentication",
+  "exposedCredential": "Exposed credential",
+  "sharedCredential": "Shared credential",
+  "staleCredential": "Stale credential",
+  "lifecycleMismatch": "Lifecycle mismatch",
+  "dormantIdentity": "Dormant identity",
+  "localAccount": "Local account",
+  "orphanIdentity": "No owner",
+  "reviewOverdue": "Review overdue",
+  "sourceConflict": "Sources disagree",
+  "unsourced": "No source"
+ },
+ "schemes": [
+  {
+   "id": "active-directory",
+   "name": "Active Directory object rights",
+   "vendor": "Microsoft",
+   "models": [
+    "DAC",
+    "ACL"
+   ],
+   "grammar": "ActiveDirectoryRights name, or an extended right name",
+   "rules": 45,
+   "sets": 0,
+   "json": "active-directory.json",
+   "script": "active-directory.js"
+  },
+  {
+   "id": "alibaba-ram",
+   "name": "Alibaba Cloud Resource Access Management",
+   "vendor": "Alibaba Cloud",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service:Action",
+   "rules": 48,
+   "sets": 6,
+   "json": "alibaba-ram.json",
+   "script": "alibaba-ram.js"
+  },
+  {
+   "id": "aws-iam",
+   "name": "AWS Identity and Access Management",
+   "vendor": "Amazon Web Services",
+   "models": [
+    "RBAC",
+    "ABAC",
+    "ACL"
+   ],
+   "grammar": "service:Action",
+   "rules": 155,
+   "sets": 5,
+   "json": "aws-iam.json",
+   "script": "aws-iam.js"
+  },
+  {
+   "id": "azure-rbac",
+   "name": "Azure role-based access control",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "Provider/resourceType/.../operation",
+   "rules": 30,
+   "sets": 5,
+   "json": "azure-rbac.json",
+   "script": "azure-rbac.js"
+  },
+  {
+   "id": "crud",
+   "name": "Generic create, read, update, delete",
+   "vendor": "",
+   "models": [
+    "RBAC",
+    "ACL"
+   ],
+   "grammar": "verb",
+   "rules": 53,
+   "sets": 0,
+   "json": "crud.json",
+   "script": "crud.js"
+  },
+  {
+   "id": "entra-roles",
+   "name": "Microsoft Entra built-in roles",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "microsoft.directory/object/property/task",
+   "rules": 11,
+   "sets": 23,
+   "json": "entra-roles.json",
+   "script": "entra-roles.js"
+  },
+  {
+   "id": "gcp-iam",
+   "name": "Google Cloud IAM",
+   "vendor": "Google",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service.resource.verb",
+   "rules": 82,
+   "sets": 12,
+   "json": "gcp-iam.json",
+   "script": "gcp-iam.js"
+  },
+  {
+   "id": "github",
+   "name": "GitHub repository roles",
+   "vendor": "GitHub",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "role or permission name",
+   "rules": 8,
+   "sets": 6,
+   "json": "github.json",
+   "script": "github.js"
+  },
+  {
+   "id": "ibm-cloud-iam",
+   "name": "IBM Cloud IAM roles",
+   "vendor": "IBM",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "role name",
+   "rules": 7,
+   "sets": 7,
+   "json": "ibm-cloud-iam.json",
+   "script": "ibm-cloud-iam.js"
+  },
+  {
+   "id": "kubernetes-rbac",
+   "name": "Kubernetes RBAC",
+   "vendor": "Kubernetes",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "verb, or \"verb resource[/subresource]\"",
+   "rules": 39,
+   "sets": 4,
+   "json": "kubernetes-rbac.json",
+   "script": "kubernetes-rbac.js"
+  },
+  {
+   "id": "linux-capabilities",
+   "name": "Linux capabilities",
+   "vendor": "Linux",
+   "models": [
+    "capability"
+   ],
+   "grammar": "CAP_NAME",
+   "rules": 43,
+   "sets": 0,
+   "json": "linux-capabilities.json",
+   "script": "linux-capabilities.js"
+  },
+  {
+   "id": "microsoft-graph",
+   "name": "Microsoft Graph permissions",
+   "vendor": "Microsoft",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "Resource.Operation[.Constraint]",
+   "rules": 38,
+   "sets": 0,
+   "json": "microsoft-graph.json",
+   "script": "microsoft-graph.js"
+  },
+  {
+   "id": "oci-policy",
+   "name": "Oracle Cloud Infrastructure policy verbs",
+   "vendor": "Oracle",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "verb resource-type",
+   "rules": 19,
+   "sets": 0,
+   "json": "oci-policy.json",
+   "script": "oci-policy.js"
+  },
+  {
+   "id": "oidc-scopes",
+   "name": "OpenID Connect standard scopes",
+   "vendor": "OpenID Foundation",
+   "models": [
+    "capability"
+   ],
+   "grammar": "scope",
+   "rules": 6,
+   "sets": 0,
+   "json": "oidc-scopes.json",
+   "script": "oidc-scopes.js"
+  },
+  {
+   "id": "posix-mode",
+   "name": "POSIX file modes",
+   "vendor": "",
+   "models": [
+    "DAC"
+   ],
+   "grammar": "r, w, x in any combination; setuid, setgid, sticky, owner",
+   "rules": 13,
+   "sets": 0,
+   "json": "posix-mode.json",
+   "script": "posix-mode.js"
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL privileges",
+   "vendor": "PostgreSQL",
+   "models": [
+    "DAC",
+    "RBAC"
+   ],
+   "grammar": "privilege keyword",
+   "rules": 23,
+   "sets": 0,
+   "json": "postgresql.json",
+   "script": "postgresql.js"
+  },
+  {
+   "id": "sudoers",
+   "name": "sudo rules",
+   "vendor": "",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "the command part of a sudoers rule, with any tag",
+   "rules": 5,
+   "sets": 0,
+   "json": "sudoers.json",
+   "script": "sudoers.js"
+  },
+  {
+   "id": "tencent-cam",
+   "name": "Tencent Cloud Access Management",
+   "vendor": "Tencent Cloud",
+   "models": [
+    "RBAC",
+    "ABAC"
+   ],
+   "grammar": "service:Action",
+   "rules": 27,
+   "sets": 4,
+   "json": "tencent-cam.json",
+   "script": "tencent-cam.js"
+  },
+  {
+   "id": "vault",
+   "name": "HashiCorp Vault policy capabilities",
+   "vendor": "HashiCorp",
+   "models": [
+    "ACL"
+   ],
+   "grammar": "capability",
+   "rules": 10,
+   "sets": 0,
+   "json": "vault.json",
+   "script": "vault.js"
+  },
+  {
+   "id": "windows-file",
+   "name": "Windows file and directory access rights",
+   "vendor": "Microsoft",
+   "models": [
+    "DAC",
+    "ACL"
+   ],
+   "grammar": "access right constant, or a simple permission name",
+   "rules": 32,
+   "sets": 0,
+   "json": "windows-file.json",
+   "script": "windows-file.js"
+  },
+  {
+   "id": "windows-privileges",
+   "name": "Windows privileges",
+   "vendor": "Microsoft",
+   "models": [
+    "capability"
+   ],
+   "grammar": "SeNamePrivilege",
+   "rules": 37,
+   "sets": 0,
+   "json": "windows-privileges.json",
+   "script": "windows-privileges.js"
+  },
+  {
+   "id": "yandex-cloud",
+   "name": "Yandex Cloud IAM roles",
+   "vendor": "Yandex Cloud",
+   "models": [
+    "RBAC"
+   ],
+   "grammar": "service.resource.role, or a primitive role",
+   "rules": 57,
+   "sets": 4,
+   "json": "yandex-cloud.json",
+   "script": "yandex-cloud.js"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "sudoers",
+ "name": "sudo rules",
+ "vendor": "",
+ "models": [
+  "RBAC"
+ ],
+ "grammar": "the command part of a sudoers rule, with any tag",
+ "caseInsensitive": false,
+ "reference": [
+  {
+   "title": "sudoers(5)",
+   "url": "https://www.sudo.ws/docs/man/sudoers.man/"
+  }
+ ],
+ "verified": "ALL and the NOPASSWD tag are standard sudoers syntax; stable.",
+ "rules": [
+  {
+   "match": "ALL",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "NOPASSWD: ALL",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "noReauthentication"
+  },
+  {
+   "match": "NOPASSWD:ALL",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "noReauthentication"
+  },
+  {
+   "match": "NOPASSWD:*",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "noReauthentication"
+  },
+  {
+   "match": "*",
+   "actions": [
+    "execute"
+   ]
+  }
+ ],
+ "sets": []
+}

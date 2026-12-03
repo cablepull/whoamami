@@ -1,0 +1,152 @@
+{
+ "id": "oci-policy",
+ "name": "Oracle Cloud Infrastructure policy verbs",
+ "vendor": "Oracle",
+ "models": [
+  "RBAC",
+  "ABAC"
+ ],
+ "grammar": "verb resource-type",
+ "caseInsensitive": true,
+ "reference": [
+  {
+   "title": "Policy reference",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/policyreference.htm"
+  }
+ ],
+ "verified": "The four verbs, their order, and the family resource-type names taken from the policy reference on 2026-12-02. The individual IAM and secret resource-type names in the hazard rules are from stable knowledge of the platform, not re-checked for this release.",
+ "rules": [
+  {
+   "match": "manage all-resources",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage policies",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage groups",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage users",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage dynamic-groups",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage domains",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "managePermissions"
+  },
+  {
+   "match": "manage identity-providers",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "federation"
+  },
+  {
+   "match": "manage instance-agent-command-family",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "use instance-agent-command-family",
+   "actions": [
+    "execute"
+   ],
+   "hazard": "runCode"
+  },
+  {
+   "match": "read secret-bundles",
+   "actions": [
+    "read"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "manage secret-family",
+   "actions": [
+    "admin"
+   ],
+   "hazard": "readSecret"
+  },
+  {
+   "match": "manage *",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "use *",
+   "actions": [
+    "read",
+    "write",
+    "execute",
+    "use"
+   ]
+  },
+  {
+   "match": "read *",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "inspect *",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "manage",
+   "actions": [
+    "admin"
+   ]
+  },
+  {
+   "match": "use",
+   "actions": [
+    "read",
+    "write",
+    "execute",
+    "use"
+   ]
+  },
+  {
+   "match": "read",
+   "actions": [
+    "read"
+   ]
+  },
+  {
+   "match": "inspect",
+   "actions": [
+    "read"
+   ]
+  }
+ ],
+ "sets": []
+}

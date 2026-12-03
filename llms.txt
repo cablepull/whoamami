@@ -1,0 +1,18 @@
+# whoamami
+
+> Access and identity graphs for security data. It reads one JSON dataset and answers who can
+> reach what, how, and who says so: granted against attainable access, escalation routes,
+> federation and provisioning, findings by principle, and the provenance of every step. It collects nothing.
+
+- [Skill: use the library well](https://github.com/cablepull/whoamami/blob/main/skills/whoamami/SKILL.md)
+- [Skill: use it with Topoyaki](https://github.com/cablepull/whoamami/blob/main/skills/topoyaki-whoamami/SKILL.md)
+- [Guide for language models](https://github.com/cablepull/whoamami/blob/main/docs/LLM-GUIDE.md): the whole API on one page
+- [Input contract](https://github.com/cablepull/whoamami/blob/main/docs/INPUT-CONTRACT.md) and [schema](https://cablepull.github.io/whoamami/dataset.schema.json)
+- [Ontology](https://github.com/cablepull/whoamami/blob/main/docs/ONTOLOGY.md) and [vocabulary as JSON](https://cablepull.github.io/whoamami/ontology.json)
+- [Permission schemes](https://github.com/cablepull/whoamami/blob/main/docs/SCHEMES.md) and [their index](https://cablepull.github.io/whoamami/schemes/index.json)
+- [Interactions](https://github.com/cablepull/whoamami/blob/main/docs/INTERACTIONS.md): how it works, in diagrams
+- [Decision records](https://github.com/cablepull/whoamami/tree/main/docs/adr)
+- [Live examples](https://cablepull.github.io/whoamami/app/)
+- CDN: https://cdn.jsdelivr.net/gh/cablepull/whoamami@v0.1.0/dist/whoamami.js
+
+License: PolyForm Noncommercial 1.0.0. Copyright (c) 2026 Mehmet Yilmaz.
