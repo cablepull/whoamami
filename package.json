@@ -1,6 +1,6 @@
 {
   "name": "whoamami",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Access and identity graphs for security data.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",

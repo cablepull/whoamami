@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readd
 import { createRequire } from 'node:module';
 import { schemes } from './build-catalog.mjs';
 const require = createRequire(import.meta.url);
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 // The newest release, as docs/releases.json records it. A release is a commit: the CDN serves any commit, and tags cannot be assumed to exist.
 const RELEASES = JSON.parse(readFileSync(new URL('docs/releases.json', import.meta.url), 'utf8'));
 

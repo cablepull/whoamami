@@ -5,7 +5,7 @@
   else root.WhoamamiEngineJS = factory(root.WhoamamiCatalog || []);
 })(typeof self !== 'undefined' ? self : this, function (CATALOG) {
   'use strict';
-  var ENGINE_VERSION = '0.1.0';
+  var ENGINE_VERSION = '0.1.1';
 
   var CLASSES = ['controlPlane', 'identityAndAccess', 'runtimeSensor', 'eventStore', 'derivedAnalyzer', 'declaredRecord', 'humanAdjudication', 'referenceKnowledge'];
   var ORDER_DEFAULT = ['controlPlane', 'identityAndAccess', 'runtimeSensor', 'eventStore', 'derivedAnalyzer', 'declaredRecord'];

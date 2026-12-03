@@ -1,7 +1,7 @@
 /*! whoamami shell: renderer and interface. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial 1.0.0 */
 (function (root) {
   'use strict';
-  var VERSION = '0.1.0';
+  var VERSION = '0.1.1';
   var Text = root.WhoamamiText;
   var VIEWS = [
     { id: 'strata', label: 'Strata', graph: true, hint: 'Identities above, what they reach below. A route reads as a staircase.' },
@@ -49,12 +49,12 @@
   }
 
   var CSS = [
-    '.wam{--bg:#12100e;--panel:#1b1815;--ink:#f0e8de;--dim:#a3978a;--line:#322b25;--hot:#e8743b;--ok:#6fae8a;--bad:#ef5a5a;--warn:#e6c14a;',
+    '.wam{--bg:#12100e;--panel:#1b1815;--ink:#f0e8de;--dim:#a3978a;--line:#322b25;--hot:#e8743b;--ok:#6fae8a;--bad:#ef5a5a;--warn:#e6c14a;--two:#a08bf5;',
     'position:relative;display:flex;flex-direction:column;height:100%;min-height:520px;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}',
-    '.wam.light{--bg:#faf6f0;--panel:#fff;--ink:#241e19;--dim:#6d6359;--line:#e3dace;--hot:#c2531d;--ok:#2f7a55;--bad:#c93636;--warn:#9a7a10}',
+    '.wam.light{--bg:#faf6f0;--panel:#fff;--ink:#241e19;--dim:#6d6359;--line:#e3dace;--hot:#c2531d;--ok:#2f7a55;--bad:#c93636;--warn:#9a7a10;--two:#5b45c9}',
     '.wam *{box-sizing:border-box}.wam button,.wam select{font:inherit;color:inherit}',
     '.wam-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line)}',
-    '.wam-name{font-weight:700;font-size:17px;letter-spacing:-.01em;margin-right:4px}.wam-name b{color:var(--hot)}',
+    '.wam-name{font-weight:700;font-size:17px;letter-spacing:-.01em;margin-right:4px}.wam-name b{color:var(--hot)}.wam-name i{color:var(--two);font-style:normal}',
     '.wam select,.wam-btn{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer;max-width:100%}',
     '.wam-btn:hover,.wam select:hover{border-color:var(--hot)}.wam-btn.on{border-color:var(--hot);color:var(--hot)}',
     '.wam-grow{flex:1}.wam-engine{font-size:12px;color:var(--dim)}.wam-engine b{color:var(--ok);font-weight:600}.wam-engine.fallback b{color:var(--hot)}',
@@ -115,7 +115,7 @@
     var b3 = h('button', { class: 'wam-btn', on: { click: function () { S.three = !S.three; S.cam.px = S.cam.py = 0; S.cam.zoom = 1; render(); } } });
     var file = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', on: { change: function () { if (file.files[0]) readFile(file.files[0]); file.value = ''; } } });
     var engineLabel = h('span', { class: 'wam-engine' });
-    var top = h('div', { class: 'wam-top' }, [root.Whoamami.logo ? h('img', { src: root.Whoamami.logo, alt: '', width: 26, height: 26, style: 'border-radius:6px' }) : null, h('span', { class: 'wam-name' }, [h('b', { text: 'whoa' }), 'mami']), pick, b3,
+    var top = h('div', { class: 'wam-top' }, [root.Whoamami.logo ? h('img', { src: root.Whoamami.logo, alt: '', width: 26, height: 26, style: 'border-radius:6px' }) : null, h('span', { class: 'wam-name' }, [h('b', { text: 'whoam' }), h('i', { text: 'am' }), h('b', { text: 'i' })]), pick, b3,
       h('button', { class: 'wam-btn', text: 'Open file', on: { click: function () { file.click(); } } }), file,
       h('button', { class: 'wam-btn', text: 'Light / dark', on: { click: function () { S.light = !S.light; rootEl.classList.toggle('light', S.light); draw(); } } }), h('span', { class: 'wam-grow' }), engineLabel]);
     var tabs = h('div', { class: 'wam-tabs', role: 'tablist' });

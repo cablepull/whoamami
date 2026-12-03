@@ -12,7 +12,7 @@ only: it collects, stores and queries nothing.
 
 **Live examples: https://cablepull.github.io/whoamami/** (served from the CDN, pinned to the release commit)
 
-**Status:** release 0.1.0. See [RELEASES.md](RELEASES.md).
+**Status:** release 0.1.1. See [RELEASES.md](RELEASES.md).
 
 ## Try it
 

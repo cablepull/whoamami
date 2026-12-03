@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <style>
-  :root { --bg: #14110f; --panel: #1d1916; --ink: #f1e9df; --dim: #a89c8e; --line: #342d27; --hot: #e8743b; --ok: #6fae8a; }
-  @media (prefers-color-scheme: light) { :root { --bg: #faf6f0; --panel: #ffffff; --ink: #231d18; --dim: #6b6157; --line: #e4dbcf; --hot: #c4551f; --ok: #2f7a55; } }
+  :root { --bg: #14110f; --panel: #1d1916; --ink: #f1e9df; --dim: #a89c8e; --line: #342d27; --hot: #e8743b; --ok: #6fae8a; --two: #a08bf5; }
+  @media (prefers-color-scheme: light) { :root { --bg: #faf6f0; --panel: #ffffff; --ink: #231d18; --dim: #6b6157; --line: #e4dbcf; --hot: #c4551f; --ok: #2f7a55; --two: #5b45c9; } }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -17,7 +17,7 @@
   header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
   header img { border-radius: 22px; flex: none; }
   h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -0.02em; }
-  h1 span { color: var(--hot); }
+  h1 span { color: var(--hot); } h1 em { color: var(--two); font-style: normal; }
   .tag { color: var(--dim); margin: 10px 0 0; font-size: 1.05rem; }
   .status { display: inline-block; margin-top: 22px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); font-size: 0.85rem; }
   .status b { color: var(--ok); font-weight: 600; } .status a { margin-left: 6px; }
@@ -38,12 +38,12 @@
   <header>
     <img src="img/icon-192.png" width="96" height="96" alt="">
     <div>
-      <h1><span>whoa</span>mami</h1>
+      <h1><span>whoam</span><em>am</em><span>i</span></h1>
       <p class="tag">Access and identity graphs for security data.</p>
     </div>
   </header>
 
-  <span class="status"><b>Release 0.1.0.</b> <a href="examples/cdn.html">Open the app</a></span>
+  <span class="status"><b>Release 0.1.1.</b> <a href="examples/cdn.html">Open the app</a></span>
 
   <h2>What it is</h2>
   <p>Whoamami shows who can reach what, how, and who says so. It reads one dataset of identities,

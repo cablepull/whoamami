@@ -6,7 +6,7 @@ mod json;
 use json::{obj, J};
 use std::collections::HashMap;
 
-const VERSION: &str = "0.1.0";
+const VERSION: &str = "0.1.1";
 const CATALOG: &str = include_str!("catalog.json");
 const CLASSES: [&str; 8] = ["controlPlane", "identityAndAccess", "runtimeSensor", "eventStore", "derivedAnalyzer", "declaredRecord", "humanAdjudication", "referenceKnowledge"];
 const ORDER_DEFAULT: [&str; 6] = ["controlPlane", "identityAndAccess", "runtimeSensor", "eventStore", "derivedAnalyzer", "declaredRecord"];
@@ -964,7 +964,7 @@ pub unsafe extern "C" fn whoamami_run(ptr: *const u8, len: usize) -> *mut u8 {
     let bytes = std::slice::from_raw_parts(ptr, len);
     let text = match std::str::from_utf8(bytes) {
         Ok(t) => run_text(t),
-        Err(_) => String::from("{\"version\":\"0.1.0\",\"error\":\"request is not valid UTF-8\"}"),
+        Err(_) => String::from("{\"version\":\"0.1.1\",\"error\":\"request is not valid UTF-8\"}"),
     };
     let body = text.as_bytes();
     let p = whoamami_alloc(body.len() + 4);
