@@ -10,7 +10,7 @@ full commit hash in [../RELEASES.md](../RELEASES.md) and [releases.json](release
 
 ```html
 <div id="app" style="height:100vh"></div>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c/dist/whoamami.js"></script>
 <script>
   Whoamami.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: myDataset }] });
 </script>

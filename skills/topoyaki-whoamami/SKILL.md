@@ -63,7 +63,7 @@ selection.
 <style>html,body{margin:0;height:100%}.half{height:50vh}</style>
 <div id="map" class="half"></div><div id="access" class="half"></div>
 <script src="https://cdn.jsdelivr.net/gh/cablepull/topoyaki@<topoyaki release commit>/dist/topoyaki.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/whoamami@cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c/dist/whoamami.js"></script>
 <script>
   var feeds = [ /* written once */ ];
   var mapData = { topoyaki: '1', meta: { id: 'env', asOf: '2026-12-01T12:00:00Z' }, feeds: feeds /* … */ };

@@ -13,6 +13,6 @@
 - [Interactions](https://github.com/cablepull/whoamami/blob/main/docs/INTERACTIONS.md): how it works, in diagrams
 - [Decision records](https://github.com/cablepull/whoamami/tree/main/docs/adr)
 - [Live examples](https://cablepull.github.io/whoamami/app/)
-- CDN: https://cdn.jsdelivr.net/gh/cablepull/whoamami@ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797/dist/whoamami.js
+- CDN: https://cdn.jsdelivr.net/gh/cablepull/whoamami@cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c/dist/whoamami.js
 
 License: PolyForm Noncommercial 1.0.0. Copyright (c) 2026 Mehmet Yilmaz.

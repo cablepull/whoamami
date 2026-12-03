@@ -15,13 +15,15 @@ features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 
 | Version | Date | Commit | Licence | In one line |
 |---|---|---|---|---|
-| [0.1](#01-who-can-reach-what) | 2026-12-03 | [`ea73101`](https://github.com/cablepull/whoamami/commit/ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797) (0.1.0) | PolyForm Noncommercial 1.0.0 | Granted and attainable reach, findings by principle, federation and provisioning, provenance, 22 permission schemes as modules, 2D and 3D |
+| [0.1](#01-who-can-reach-what) | 2026-12-03 | [`cd0dd84`](https://github.com/cablepull/whoamami/commit/cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c) (0.1.1) | PolyForm Noncommercial 1.0.0 | Granted and attainable reach, findings by principle, federation and provisioning, provenance, 22 permission schemes as modules, 2D and 3D |
 
 Use the newest commit of a version unless you need to reproduce an older page exactly.
 
 ---
 
 ## 0.1: who can reach what
+
+**0.1.1** (2026-12-03), commit `cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c`. The wordmark shows `whoami`: "whoam" and "i" in one colour, the "am" between them in another, in the app header and on the project page. No change to the contract, the engines' answers or the schemes.
 
 **0.1.0** (2026-12-03), commit `ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797`. The first build.
 

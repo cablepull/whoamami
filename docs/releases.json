@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.1",
+    "commit": "cd0dd84aaa0fa2aee3abb744ca51f2e55d7a6cc91a55737fadf9b24b6683f53c",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "The wordmark shows whoami: whoam and i in one colour, am in another.",
+    "library": "dist/whoamami.js",
+    "single_file": "dist/whoamami.html",
+    "schemes": "dist/schemes/",
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
+  },
+  {
     "version": "0.1.0",
     "commit": "ea731013131ed246e45e5cd415d5c0279d24bfcf5d7b26283b0274117cd6f797",
     "date": "2026-12-03",
